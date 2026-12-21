@@ -53,7 +53,8 @@ Read this file before changing the repository. Also read `docs/architecture.md`,
 
 - Implement only the phase that has been assigned.
 - At the end of a phase, update documentation and known limitations.
-- Do not begin Phases 2 through 6 until Phase 1 has been reviewed.
+- Do not begin Phases 3 through 6 until Phase 2 has been reviewed.
+- Do not merge the Phase 1 pull request unless Eric asks.
 
 ## Dependencies
 

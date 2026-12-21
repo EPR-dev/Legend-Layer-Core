@@ -20,6 +20,8 @@ jobs:
         run: npm ci
       - name: Validate configuration
         run: npm run validate
+      - name: Geographic data quality report
+        run: npm run quality
       - name: Typecheck
         run: npm run typecheck
       - name: Lint

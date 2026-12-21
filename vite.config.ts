@@ -8,29 +8,36 @@ import {
 } from "./src/config/load-project.ts";
 
 function projectConfigPlugin(): Plugin {
-  const virtualId = "virtual:project-config";
-  const resolvedId = `\0${virtualId}`;
+  const configId = "virtual:project-config";
+  const locationsId = "virtual:project-locations";
+  const resolvedConfigId = `\0${configId}`;
+  const resolvedLocationsId = `\0${locationsId}`;
 
   const loadActive = () => {
     const configPath = resolveProjectConfigPath(
       process.cwd(),
       process.env.LL_PROJECT_CONFIG,
     );
-    return loadAndValidateProject(configPath).config;
+    return loadAndValidateProject(configPath);
   };
 
   return {
     name: "legend-layer-project-config",
     resolveId(id) {
-      if (id === virtualId) {
-        return resolvedId;
+      if (id === configId) {
+        return resolvedConfigId;
+      }
+      if (id === locationsId) {
+        return resolvedLocationsId;
       }
       return undefined;
     },
     load(id) {
-      if (id === resolvedId) {
-        const config = loadActive();
-        return `export default ${JSON.stringify(config)};`;
+      if (id === resolvedConfigId) {
+        return `export default ${JSON.stringify(loadActive().config)};`;
+      }
+      if (id === resolvedLocationsId) {
+        return `export default ${JSON.stringify(loadActive().locations)};`;
       }
       return undefined;
     },

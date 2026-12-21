@@ -14,10 +14,10 @@ Legend & Layer Core separates framework logic, project configuration, client con
 ## Directory map
 
 ```
-src/core                 Application bootstrap, module registry, validation errors
-src/components           Shared presentational components
-src/modules/map          Mapping engine adapters (Phase 2)
-src/modules/places       Location directory and details (Phase 2)
+src/core                 Application bootstrap, routing helpers, validation errors
+src/components           Shared presentational components, including the visitor shell
+src/modules/map          Leaflet map adapter, clustering, and basemap resolution
+src/modules/places       Location directory, search, filters, and detail pages
 src/modules/trails       Walking and driving trails (Phase 3)
 src/modules/passport     Digital passport (Phase 3)
 src/modules/events       Events and festivals (Phase 3)
@@ -37,21 +37,23 @@ public/data              Active deployment geographic data
 public/images            Active deployment images
 public/icons             Active deployment icons
 public/offline           Offline artefacts (Phase 4)
-scripts                  Validation and later import tools
+scripts                  Validation, location import, and data-quality tools
+templates                CSV template for location import
 tests                    Unit tests
 docs                     Architecture, configuration, schemas, risks
 examples                 Four fictional project configurations
 ```
 
-Phase 1 creates these directories. Modules that belong to later phases contain a short README stating that they are reserved and not implemented yet.
-
-## Runtime flow in Phase 1
+## Runtime flow in Phase 2
 
 1. `scripts/validate-project.ts` loads the active configuration and related example datasets.
 2. Zod schemas validate configuration, locations, trails, events, and passport documents.
 3. Validation errors are formatted for humans and cause `dev`, `build`, and CI to fail.
-4. The React shell reads the validated configuration, applies design tokens, and lists enabled features.
-5. Feature flags gate later modules. Phase 1 does not render those modules.
+4. Vite injects the validated configuration and location collection into the React app.
+5. The visitor shell applies design tokens, renders configuration navigation, and shows the location list.
+6. Search and category filters update the list. Stable `/places/:id` URLs open detail pages.
+7. The map module renders only when geography is verified, the interactive-map flag is on, and a tile provider with attribution is configured.
+8. Import scripts convert CSV, JSON, GeoJSON, or GPX into validated location collections. They never invent coordinates.
 
 ## Configuration selection
 
@@ -67,6 +69,7 @@ Each example keeps its own content and data beside the configuration file so cli
 - Geometry may be omitted only when `geometryStatus` is `unlocated`.
 - The framework never synthesises coordinates or route lines.
 - Demonstration records set `contentStatus` to `fictional` or `illustrative`.
+- Verified locations must fall inside a verified project bounding box.
 
 ## Branding
 
@@ -74,8 +77,8 @@ Default tokens are Legend & Layer Core defaults for the framework shell. They ar
 
 ## Hosting posture
 
-The application is a static Vite build. Phase 1 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
+The application is a static Vite build. Phase 2 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
 
-## What Phase 1 deliberately leaves empty
+## What Phase 2 deliberately leaves empty
 
-Map rendering, search, trails, passports, QR, events, offline caches, analytics, structured data, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.
+Trails, passports, QR, events, offline caches, analytics, structured data, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.

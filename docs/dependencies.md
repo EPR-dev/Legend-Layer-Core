@@ -66,8 +66,9 @@ Versions below were chosen on 21 December 2026 after checking official documenta
 
 | Package | Version checked | Intended phase | Notes |
 | --- | --- | --- | --- |
-| `leaflet` | 1.9.4 | Phase 2 | Stable mapping engine named in the brief. Types ship separately as `@types/leaflet` 1.9.23 until Leaflet 2. |
-| `react-leaflet` | 5.0.0 | Phase 2 | Peers: React 19 and Leaflet `^1.9.0`. Re-evaluate if Leaflet 2 is adopted. |
+| `leaflet` | 1.9.4 | Phase 2, installed | Stable mapping engine named in the brief. Types ship separately as `@types/leaflet` 1.9.23 until Leaflet 2. |
+| `leaflet.markercluster` | 2.0.0 | Phase 2, installed | Official clustering plugin. Supports Leaflet 1.9 and ships its own types. |
+| `react-leaflet` | 5.0.0 | Not installed | Peers: React 19 and Leaflet `^1.9.0`. npm licence is Hippocratic-2.1, so Phase 2 uses Leaflet directly. |
 | `leaflet@beta` | 2.0.0-beta.6 | Not planned yet | Official download page still labels 2.0 as beta. Do not adopt for production without a later ADR. |
 | `maplibre-gl` | 6.23.0 | Future extension | Brief names MapLibre as a future compatibility target, not the initial engine. |
 | `@playwright/test` | 1.66.1 | Phase 2+ | Brief names Playwright for end-to-end tests. Phase 1 CI stays on unit tests and a production build. |
@@ -77,7 +78,7 @@ Versions below were chosen on 21 December 2026 after checking official documenta
 
 1. **TypeScript 6.0.3, not 7.1.2.** Typecheck and lint must use one compiler API. typescript-eslint 8.76.0 cannot lint a project whose `typescript` package is 7.x. A side-by-side TypeScript 7 alias is possible, but it adds moving parts a solo maintainer does not need in Phase 1.
 2. **ESLint 10.17.0.** ESLint 9 is end of life. jsx-a11y is deferred until it declares ESLint 10 support. Accessibility still relies on semantic HTML, tokens, and later manual checks.
-3. **Leaflet is not a Phase 1 dependency.** The map module is Phase 2. Installing it now would add unused weight.
+3. **Leaflet is a Phase 2 dependency.** Phase 1 left it uninstalled. Phase 2 installs Leaflet 1.9.4 and Leaflet.markercluster 2.0.0, and does not install `react-leaflet`.
 4. **Playwright is not a Phase 1 dependency.** Basic CI is typecheck, lint, unit tests, validation, and build.
 5. **No CSS-in-JS library.** Tailwind CSS 4 and CSS variables cover tokens and layout.
 6. **No state library.** React state is enough for the Phase 1 shell.

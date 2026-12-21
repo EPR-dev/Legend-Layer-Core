@@ -1,6 +1,6 @@
 # Implementation plan
 
-Legend & Layer Core is a reusable web mapping and visitor-experience framework. This plan covers all six phases. The current assignment implements Phase 1 only.
+Legend & Layer Core is a reusable web mapping and visitor-experience framework. This plan covers all six phases. Phase 1 is approved and unmerged. The current assignment implements Phase 2 only.
 
 ## How to use this plan
 
@@ -61,6 +61,8 @@ Interactive map, location directory, location detail pages, search and filtering
 
 Depends on Phase 1 schemas and validation. Map work must keep a list-based alternative and visible attribution. Import scripts must reject invalid geography rather than inventing it.
 
+See `docs/phase-2-note.md` for the Phase 2 proposal, dependencies, risks, and acceptance criteria.
+
 ## Phase 3: Visitor engagement
 
 Trails, digital passports, QR codes, events, and favourites.
@@ -87,4 +89,4 @@ Commercial readiness is not formal security, privacy, or accessibility certifica
 
 ## Current status
 
-Phase 1 is the active phase. Phases 2 through 6 stay planned until Phase 1 is reviewed.
+Phase 2 is the active phase. Phases 3 through 6 stay planned until Phase 2 is reviewed. Do not merge pull request 1 unless Eric asks.

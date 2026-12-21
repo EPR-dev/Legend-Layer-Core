@@ -1,26 +1,26 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { FoundationShell } from "../src/components/FoundationShell.tsx";
-import { loadAndValidateProject } from "../src/config/load-project.ts";
 import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { VisitorApp } from "../src/components/VisitorApp.tsx";
+import { loadAndValidateProject } from "../src/config/load-project.ts";
 
-describe("foundation shell", () => {
-  it("shows the fictional banner and disabled map flag", () => {
-    const { config } = loadAndValidateProject(
+describe("visitor shell", () => {
+  it("shows the fictional banner and the accessible location list", () => {
+    const project = loadAndValidateProject(
       resolve(
         process.cwd(),
         "examples/heritage-walking-trail/project.config.json",
       ),
     );
 
-    render(<FoundationShell config={config} />);
+    window.history.pushState({}, "", "/");
+    render(<VisitorApp config={project.config} locations={project.locations} />);
 
     expect(
       screen.getByRole("heading", { name: "Lantern Street Heritage Walk" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(/fictional/i);
-    expect(screen.getByText("Interactive map")).toBeInTheDocument();
-    expect(screen.getAllByText("Disabled").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("status")[0]).toHaveTextContent(/fictional/i);
+    expect(screen.getByRole("heading", { name: "Location list" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute(
       "href",
       "#main",
