@@ -16,6 +16,7 @@ Versions below were chosen on 21 December 2026 after checking official documenta
 | [TypeScript 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) | TypeScript 7 is current, but tools that need the TypeScript 6 API should stay on 6.0 or use the documented side-by-side alias. |
 | [typescript-eslint issue 12518](https://github.com/typescript-eslint/typescript-eslint/issues/12518) | typescript-eslint does not support TypeScript 7 as the `typescript` package. Peer range on 8.76.0 is `>=4.8.4 <6.1.0`. |
 | [ESLint getting started](https://eslint.org/docs/latest/use/getting-started) | ESLint 10 is current. Node `^20.19.0`, `^22.13.0`, or `>=24`. |
+| [ESLint version support](https://eslint.org/version-support/) | ESLint 10.x is Current. ESLint 9.x reached end of life on 6 August 2026. |
 | [typescript-eslint dependency versions](https://typescript-eslint.io/users/dependency-versions/) | ESLint `^8.57.0 \|\| ^9.0.0 \|\| ^10.0.0`. |
 | [Leaflet download](https://leafletjs.com/download.html) | Leaflet 1.9.4 is the last 1.x release. Leaflet 2.0.0-beta.6 is beta. `react-leaflet` 5.0.0 peers on Leaflet `^1.9.0` and React 19. |
 | [Playwright](https://playwright.dev/docs/intro) | End-to-end testing is planned for later phases. Not installed in Phase 1. |
@@ -54,12 +55,11 @@ Versions below were chosen on 21 December 2026 after checking official documenta
 | `@testing-library/dom` | 10.4.2 | Required peer of Testing Library React 16. |
 | `@testing-library/jest-dom` | 8.0.0 | DOM matchers. |
 | `@testing-library/user-event` | 14.6.15 | User interaction helpers for later UI tests. |
-| `eslint` | 9.39.5 | Last ESLint 9 maintenance release. Chosen so `eslint-plugin-jsx-a11y` can be used inside its declared peer range. ESLint 10.17.0 is current, but jsx-a11y 6.10.2 still declares `eslint` only through `^9`. |
-| `@eslint/js` | 9.39.5 | Matches ESLint 9.39.5. |
-| `typescript-eslint` | 8.76.0 | Current typescript-eslint. Supports ESLint 9 and TypeScript 6.0. |
-| `eslint-plugin-react-hooks` | 7.1.1 | Official hooks linting. |
-| `eslint-plugin-react-refresh` | 0.5.8 | Vite React refresh linting. Supports ESLint 9. |
-| `eslint-plugin-jsx-a11y` | 6.10.2 | JSX accessibility linting. Official peer range includes ESLint 9. |
+| `eslint` | 10.17.0 | Current ESLint. ESLint 9 is end of life. |
+| `@eslint/js` | 10.0.1 | Current recommended JS config package for ESLint 10. |
+| `typescript-eslint` | 8.76.0 | Current typescript-eslint. Supports ESLint 10 and TypeScript 6.0. |
+| `eslint-plugin-react-hooks` | 7.1.1 | Official hooks linting. Declares ESLint 10 support. |
+| `eslint-plugin-react-refresh` | 0.5.8 | Vite React refresh linting. Declares ESLint 10 support. |
 | `globals` | 17.15.0 | Browser and Node globals for ESLint flat config. |
 
 ## Documented for later phases, not installed in Phase 1
@@ -71,12 +71,12 @@ Versions below were chosen on 21 December 2026 after checking official documenta
 | `leaflet@beta` | 2.0.0-beta.6 | Not planned yet | Official download page still labels 2.0 as beta. Do not adopt for production without a later ADR. |
 | `maplibre-gl` | 6.23.0 | Future extension | Brief names MapLibre as a future compatibility target, not the initial engine. |
 | `@playwright/test` | 1.66.1 | Phase 2+ | Brief names Playwright for end-to-end tests. Phase 1 CI stays on unit tests and a production build. |
-| `eslint` 10 | 10.17.0 | After jsx-a11y support | Upgrade when jsx-a11y publishes an official ESLint 10 peer range, or after a reviewed override. |
+| `eslint-plugin-jsx-a11y` | 6.10.2 | After official ESLint 10 support | Declared peer range still stops at ESLint 9. Not installed in Phase 1. Revisit when the plugin publishes ESLint 10 support. |
 
 ## Compatibility decisions
 
 1. **TypeScript 6.0.3, not 7.1.2.** Typecheck and lint must use one compiler API. typescript-eslint 8.76.0 cannot lint a project whose `typescript` package is 7.x. A side-by-side TypeScript 7 alias is possible, but it adds moving parts a solo maintainer does not need in Phase 1.
-2. **ESLint 9.39.5, not 10.17.0.** Accessibility linting is part of the foundation. jsx-a11y has not published official ESLint 10 peer support.
+2. **ESLint 10.17.0.** ESLint 9 is end of life. jsx-a11y is deferred until it declares ESLint 10 support. Accessibility still relies on semantic HTML, tokens, and later manual checks.
 3. **Leaflet is not a Phase 1 dependency.** The map module is Phase 2. Installing it now would add unused weight.
 4. **Playwright is not a Phase 1 dependency.** Basic CI is typecheck, lint, unit tests, validation, and build.
 5. **No CSS-in-JS library.** Tailwind CSS 4 and CSS variables cover tokens and layout.

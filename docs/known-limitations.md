@@ -11,8 +11,9 @@ Phase 1 is a foundation checkpoint. The following limitations are known and acce
 - No hosting configuration for Vercel or Netlify is included.
 - The repository has no licence file yet.
 - TypeScript is pinned to 6.0.3 because typescript-eslint does not support TypeScript 7 as the `typescript` package.
-- ESLint is pinned to 9.39.5 so jsx-a11y can be used within its declared peer range.
+- `eslint-plugin-jsx-a11y` is not installed because version 6.10.2 does not declare ESLint 10 support.
 - Automated tests do not constitute accessibility, security, or privacy certification.
-- Manual testing on physical phones has not been performed.
+- Manual testing on physical phones has not been performed. Desktop and a 390px browser viewport were checked on the production preview.
+- Default design tokens are original framework defaults. They are not a confirmed Legend & Layer brand system.
 
 These limitations should be revisited at the start of Phase 2.

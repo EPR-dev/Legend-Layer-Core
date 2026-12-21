@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ll-colour-background);
+  color: var(--ll-colour-text);
+  font-family: var(--ll-font-body);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ll-colour-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--ll-space-4);
+  top: -100%;
+  background: var(--ll-colour-primary);
+  color: var(--ll-colour-primary-text);
+  padding: var(--ll-space-2) var(--ll-space-4);
+  border-radius: var(--ll-radius);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--ll-space-4);
+}
+
+.shell {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--ll-space-5);
+}
+
+.banner {
+  background: var(--ll-colour-surface);
+  border: 1px solid var(--ll-colour-accent);
+  border-radius: var(--ll-radius);
+  padding: var(--ll-space-4);
+  margin-bottom: var(--ll-space-5);
+}
+
+.card {
+  background: var(--ll-colour-surface);
+  border-radius: var(--ll-radius);
+  padding: var(--ll-space-5);
+  margin-bottom: var(--ll-space-4);
+}
+
+h1,
+h2 {
+  font-family: var(--ll-font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0.4rem 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.muted {
+  color: var(--ll-colour-muted-text);
+}
+
+.flag-list {
+  display: grid;
+  gap: var(--ll-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.flag-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ll-space-4);
+  min-height: var(--ll-touch-target);
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--ll-colour-text) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

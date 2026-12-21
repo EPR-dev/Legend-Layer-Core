@@ -77,7 +77,7 @@ Nominatim and other OSM search APIs have their own usage policies. Phase 2 searc
 ## Toolchain risks
 
 - TypeScript 7 is current, but typescript-eslint cannot use it as the `typescript` package. The project stays on TypeScript 6.0.3 until that changes.
-- ESLint 10 is current, but jsx-a11y has not declared ESLint 10 support. The project stays on ESLint 9.39.5 for Phase 1.
+- ESLint 10 is current. jsx-a11y 6.10.2 still declares support only through ESLint 9, so that plugin is deferred rather than forced in with an override.
 - Leaflet 2 is beta. Phase 2 should start on Leaflet 1.9.4 unless a later review accepts the rewrite.
 - Vite 8 is a bundler change from earlier Vite majors. The official React plugin 6 is the matching pair.
 
