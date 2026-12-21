@@ -1,7 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
+import { registerServiceWorker } from "./modules/offline/register-sw.ts";
 import "./styles/index.css";
+
+registerServiceWorker();
 
 const rootElement = document.getElementById("root");
 

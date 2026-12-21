@@ -1,8 +1,11 @@
 import type { LocationRecord } from "../../config/location-schema.ts";
 
+export type AccessFilter = "wheelchairAccess" | "accessibleParking" | "accessibleToilets";
+
 export type LocationFilters = {
   query: string;
   categories: string[];
+  access?: AccessFilter[];
 };
 
 export function uniqueCategories(locations: LocationRecord[]): string[] {
@@ -20,6 +23,13 @@ export function filterLocations(
       filters.categories.length === 0 ||
       filters.categories.includes(location.category);
     if (!matchesCategory) {
+      return false;
+    }
+    const requiredAccess = filters.access ?? [];
+    const matchesAccess = requiredAccess.every(
+      (field) => location.accessibility?.[field] === "yes",
+    );
+    if (!matchesAccess) {
       return false;
     }
     if (!query) {

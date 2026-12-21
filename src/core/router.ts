@@ -9,6 +9,7 @@ export type AppRoute =
   | { name: "passport" }
   | { name: "passport-stamp"; slug: string }
   | { name: "favourites" }
+  | { name: "offline" }
   | { name: "section"; path: string }
   | { name: "not-found" };
 
@@ -50,6 +51,9 @@ export function parseRoute(pathname: string): AppRoute {
   }
   if (path === "/favourites") {
     return { name: "favourites" };
+  }
+  if (path === "/offline") {
+    return { name: "offline" };
   }
   if (/^\/[a-z0-9-]+$/.test(path)) {
     return { name: "section", path };

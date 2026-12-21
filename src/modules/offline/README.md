@@ -1,1 +1,1 @@
-Phase 4 offline module. Not implemented in Phase 1.
+Phase 4 offline module. Caches the application shell and downloaded project content. Visitor passport and favourite data stay in localStorage. Map tiles are not cached.

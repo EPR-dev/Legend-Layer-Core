@@ -27,6 +27,7 @@ describe("visitor routes", () => {
       slug: "cedar-lookout",
     });
     expect(parseRoute("/favourites")).toEqual({ name: "favourites" });
+    expect(parseRoute("/offline")).toEqual({ name: "offline" });
   });
 
   it("treats later-phase paths as unavailable sections", () => {

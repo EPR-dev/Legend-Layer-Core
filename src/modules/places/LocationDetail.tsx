@@ -1,4 +1,5 @@
 import type { LocationRecord } from "../../config/location-schema.ts";
+import { accessLabel } from "../accessibility/access-label.ts";
 
 type LocationDetailProps = {
   location: LocationRecord;
@@ -6,16 +7,6 @@ type LocationDetailProps = {
   onNavigate: (path: string) => void;
   onToggleFavourite?: (id: string) => void;
 };
-
-function accessLabel(value: "yes" | "no" | "unknown" | undefined): string {
-  if (value === "yes") {
-    return "Yes";
-  }
-  if (value === "no") {
-    return "No";
-  }
-  return "Unknown";
-}
 
 export function LocationDetail({
   location,
@@ -108,6 +99,30 @@ export function LocationDetail({
           <dt>Accessible toilets</dt>
           <dd>{accessLabel(location.accessibility?.accessibleToilets)}</dd>
         </div>
+        {location.accessibility?.pathSurface ? (
+          <div>
+            <dt>Path surface</dt>
+            <dd>{location.accessibility.pathSurface}</dd>
+          </div>
+        ) : null}
+        {location.accessibility?.seating ? (
+          <div>
+            <dt>Seating</dt>
+            <dd>{location.accessibility.seating}</dd>
+          </div>
+        ) : null}
+        {location.accessibility?.gradients ? (
+          <div>
+            <dt>Gradients</dt>
+            <dd>{location.accessibility.gradients}</dd>
+          </div>
+        ) : null}
+        {location.accessibility?.sensoryConsiderations ? (
+          <div>
+            <dt>Sensory considerations</dt>
+            <dd>{location.accessibility.sensoryConsiderations}</dd>
+          </div>
+        ) : null}
         {location.interpretiveContent ? (
           <div>
             <dt>Interpretation</dt>
