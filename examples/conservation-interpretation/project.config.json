@@ -84,6 +84,11 @@
       "id": "favourites",
       "label": "Favourites",
       "href": "/favourites"
+    },
+    {
+      "id": "offline",
+      "label": "Offline",
+      "href": "/offline"
     }
   ],
   "features": {

@@ -24,7 +24,12 @@ import {
   writePassportProgress,
   type PassportProgress,
 } from "../modules/passport/passport-store.ts";
-import { filterLocations, uniqueCategories } from "../modules/places/filter-locations.ts";
+import { OfflinePage } from "../modules/offline/OfflinePage.tsx";
+import {
+  filterLocations,
+  uniqueCategories,
+  type AccessFilter,
+} from "../modules/places/filter-locations.ts";
 import { LocationCard } from "../modules/places/LocationCard.tsx";
 import { LocationDetail } from "../modules/places/LocationDetail.tsx";
 import { TrailDetail, TrailList } from "../modules/trails/TrailPages.tsx";
@@ -52,6 +57,7 @@ export function VisitorApp({
   const [pathname, setPathname] = useState(window.location.pathname);
   const [query, setQuery] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
+  const [accessFilters, setAccessFilters] = useState<AccessFilter[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [navOpen, setNavOpen] = useState(false);
   const [eventDay, setEventDay] = useState("");
@@ -78,8 +84,13 @@ export function VisitorApp({
 
   const route = parseRoute(pathname);
   const filtered = useMemo(
-    () => filterLocations(locations.locations, { query, categories }),
-    [categories, locations.locations, query],
+    () =>
+      filterLocations(locations.locations, {
+        query,
+        categories,
+        access: accessFilters,
+      }),
+    [accessFilters, categories, locations.locations, query],
   );
   const availableCategories = uniqueCategories(locations.locations);
   const unavailable = mapUnavailableReason(config);
@@ -402,6 +413,22 @@ export function VisitorApp({
             />
           ) : null}
 
+          {route.name === "offline" && config.features.offlineDownloads ? (
+            <OfflinePage
+              mapsOfflineAvailable={
+                config.offline.allowBasemapDownload &&
+                config.map.offlineTilesPermitted
+              }
+            />
+          ) : null}
+
+          {route.name === "offline" && !config.features.offlineDownloads ? (
+            <section className="card">
+              <h2>Offline downloads unavailable</h2>
+              <p>Offline downloads are turned off for this project.</p>
+            </section>
+          ) : null}
+
           {route.name === "section" || route.name === "not-found" ? (
             <section className="card">
               <h2>Section unavailable</h2>
@@ -460,6 +487,36 @@ export function VisitorApp({
                         {category}
                       </label>
                     ))}
+                  </fieldset>
+                ) : null}
+                {config.features.accessibilityFilters ? (
+                  <fieldset>
+                    <legend>Access information</legend>
+                    {(
+                      [
+                        ["wheelchairAccess", "Wheelchair access: yes"],
+                        ["accessibleParking", "Accessible parking: yes"],
+                        ["accessibleToilets", "Accessible toilets: yes"],
+                      ] as const
+                    ).map(([field, label]) => (
+                      <label key={field} className="filter-option">
+                        <input
+                          type="checkbox"
+                          checked={accessFilters.includes(field)}
+                          onChange={(event) => {
+                            setAccessFilters((current) =>
+                              event.target.checked
+                                ? [...current, field]
+                                : current.filter((value) => value !== field),
+                            );
+                          }}
+                        />
+                        {label}
+                      </label>
+                    ))}
+                    <p className="muted">
+                      Unknown access information is not treated as accessible.
+                    </p>
                   </fieldset>
                 ) : null}
               </section>

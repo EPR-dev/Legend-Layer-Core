@@ -215,6 +215,10 @@ input[type="search"] {
   margin-bottom: var(--ll-space-4);
 }
 
+.card p {
+  margin: 0 0 var(--ll-space-3);
+}
+
 h1,
 h2 {
   font-family: var(--ll-font-heading);

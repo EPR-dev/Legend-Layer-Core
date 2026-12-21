@@ -48,6 +48,43 @@ function projectConfigPlugin(): Plugin {
     configureServer() {
       loadActive();
     },
+    generateBundle() {
+      const project = loadActive();
+      this.emitFile({
+        type: "asset",
+        fileName: "manifest.webmanifest",
+        source: JSON.stringify(
+          {
+            name: project.config.project.name,
+            short_name: project.config.project.name.slice(0, 12),
+            description: project.config.project.description,
+            start_url: "/",
+            display: "standalone",
+            background_color: project.config.branding.colours.background,
+            theme_color: project.config.branding.colours.primary,
+            lang: project.config.languages.default,
+          },
+          null,
+          2,
+        ),
+      });
+      this.emitFile({
+        type: "asset",
+        fileName: "offline/project-data.json",
+        source: JSON.stringify(
+          {
+            contentStatus: project.config.contentStatus,
+            project: project.config.project,
+            locations: project.locations,
+            trails: project.trails,
+            events: project.events,
+            passport: project.passport,
+          },
+          null,
+          2,
+        ),
+      });
+    },
   };
 }
 

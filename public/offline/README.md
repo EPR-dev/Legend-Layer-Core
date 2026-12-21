@@ -1,1 +1,1 @@
-Reserved for Legend & Layer Core. See docs/architecture.md.
+Build output writes `project-data.json` here from the active project. Map tiles are not stored.

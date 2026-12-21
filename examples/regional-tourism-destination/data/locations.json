@@ -26,9 +26,11 @@
       "contentStatus": "fictional",
       "passportEligible": true,
       "accessibility": {
-        "wheelchairAccess": "unknown",
+        "wheelchairAccess": "yes",
         "accessibleParking": "unknown",
-        "accessibleToilets": "unknown"
+        "accessibleToilets": "unknown",
+        "pathSurface": "Fictional firm surface",
+        "seating": "Fictional seats near the counter"
       }
     }
   ]

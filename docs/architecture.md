@@ -23,10 +23,10 @@ src/modules/passport     Digital passport, local stamps, export and import
 src/modules/events       Events, day filters, and time-zone formatting
 src/modules/qr           Stable QR paths and the PNG/SVG generation CLI
 src/modules/favourites   Device-local saved places
-src/modules/offline      PWA and downloads (Phase 4)
+src/modules/offline      PWA manifest, service worker, and content downloads
 src/modules/analytics    Privacy-conscious analytics (Phase 5)
 src/modules/storytelling Interpretive stories (later)
-src/modules/accessibility Accessibility helpers (Phase 4)
+src/modules/accessibility Access labels and unknown-safe filters
 src/modules/discoverability Structured data and sitemaps (Phase 5)
 src/config               Configuration schema, loader, feature flags
 src/hooks                Shared React hooks
@@ -45,7 +45,7 @@ docs                     Architecture, configuration, schemas, risks
 examples                 Four fictional project configurations
 ```
 
-## Runtime flow in Phase 3
+## Runtime flow in Phase 4
 
 1. `scripts/validate-project.ts` loads the active configuration and related example datasets.
 2. Zod schemas validate configuration, locations, trails, events, and passport documents.
@@ -59,6 +59,9 @@ examples                 Four fictional project configurations
 10. Passport progress, favourites, and trail-stop markers stay in `localStorage`, keyed by the project website URL.
 11. Event times are formatted in the configured IANA time zone.
 12. `npm run qr` writes PNG and SVG files for stable, human-readable URLs with no secrets.
+13. The production build emits a manifest, service worker, and project snapshot.
+14. The service worker caches the application shell and never caches map tiles.
+15. Visitor passport, favourite, and trail-progress data stay in `localStorage`.
 
 ## Configuration selection
 
@@ -82,8 +85,8 @@ Default tokens are Legend & Layer Core defaults for the framework shell. They ar
 
 ## Hosting posture
 
-The application is a static Vite build. Phase 3 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
+The application is a static Vite build. Phase 4 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
 
-## What Phase 3 deliberately leaves empty
+## What Phase 4 deliberately leaves empty
 
-Offline caches, analytics, structured data, storytelling, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.
+Analytics, structured data, storytelling, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.

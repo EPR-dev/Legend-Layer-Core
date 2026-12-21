@@ -53,8 +53,10 @@ Read this file before changing the repository. Also read `docs/architecture.md`,
 
 - Implement only the phase that has been assigned.
 - At the end of a phase, update documentation and known limitations.
-- Do not begin Phases 4 through 6 until Phase 3 has been reviewed.
-- Do not merge pull requests 1 or 2 unless Eric asks.
+- Do not begin Phase 5 until Phase 4 is implemented and checked.
+- Do not merge any pull request unless Eric asks.
+- Do not cache map tiles unless the provider terms explicitly allow offline use.
+- Keep the application cache separate from visitor passport and favourite data.
 - Passport progress stays on the device. Do not require an account, email, or personal information.
 - Do not claim GPS or static QR codes prove attendance.
 - QR links must stay stable, human-readable, and free of secrets.
