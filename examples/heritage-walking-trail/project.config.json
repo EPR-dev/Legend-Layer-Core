@@ -121,6 +121,9 @@
     "requireAccount": false,
     "storePreciseVisitorLocation": false
   },
+  "publication": {
+    "authorised": true
+  },
   "search": {
     "title": "Lantern Street Heritage Walk (fictional)",
     "description": "Illustrative heritage walk configuration for Legend & Layer Core."

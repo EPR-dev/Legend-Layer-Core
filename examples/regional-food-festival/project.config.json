@@ -116,6 +116,9 @@
     "requireAccount": false,
     "storePreciseVisitorLocation": false
   },
+  "publication": {
+    "authorised": true
+  },
   "search": {
     "title": "Millbrook Harvest Table Festival (fictional)",
     "description": "Illustrative food festival configuration for Legend & Layer Core."

@@ -126,6 +126,9 @@
     "requireAccount": false,
     "storePreciseVisitorLocation": false
   },
+  "publication": {
+    "authorised": true
+  },
   "search": {
     "title": "Saltmarsh Discovery Project (fictional)",
     "description": "Illustrative conservation configuration for Legend & Layer Core."

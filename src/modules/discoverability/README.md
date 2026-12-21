@@ -1,1 +1,1 @@
-Phase 5 discoverability module. Not implemented in Phase 1.
+Phase 5 discoverability module. Structured data, sitemap, static pages, and authorised public export. Unlocated records omit coordinates.

@@ -2,7 +2,7 @@
 
 Reusable web mapping and visitor-experience framework for Legend & Layer.
 
-This repository is in Phase 4: offline support and accessibility. Demonstration content in `examples/` is fictional or illustrative. No geographic coordinates or route geometries are invented.
+This repository is in Phase 5: analytics and discoverability. Demonstration content in `examples/` is fictional or illustrative. No geographic coordinates or route geometries are invented.
 
 ## Requirements
 
@@ -46,6 +46,7 @@ See `docs/geographic-data-import.md` and `templates/locations.csv`.
 - `docs/implementation-plan.md`
 - `docs/phase-3-note.md`
 - `docs/phase-4-note.md`
+- `docs/phase-5-note.md`
 - `docs/architecture.md`
 - `docs/configuration.md`
 - `docs/schemas.md`
@@ -55,4 +56,4 @@ See `docs/geographic-data-import.md` and `templates/locations.csv`.
 - `docs/known-limitations.md`
 - `AGENTS.md`
 
-Phases 5 and 6 are planned and not implemented.
+Phase 6 is planned and not implemented.

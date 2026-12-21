@@ -204,6 +204,9 @@ export const projectConfigSchema = z
       requireAccount: z.boolean(),
       storePreciseVisitorLocation: z.boolean(),
     }),
+    publication: z.strictObject({
+      authorised: z.boolean(),
+    }),
     search: z.strictObject({
       title: z.string().min(1),
       description: z.string().min(1),
