@@ -8,10 +8,13 @@ import {
 } from "./src/config/load-project.ts";
 
 function projectConfigPlugin(): Plugin {
-  const configId = "virtual:project-config";
-  const locationsId = "virtual:project-locations";
-  const resolvedConfigId = `\0${configId}`;
-  const resolvedLocationsId = `\0${locationsId}`;
+  const modules = {
+    "virtual:project-config": "config",
+    "virtual:project-locations": "locations",
+    "virtual:project-trails": "trails",
+    "virtual:project-events": "events",
+    "virtual:project-passport": "passport",
+  } as const;
 
   const loadActive = () => {
     const configPath = resolveProjectConfigPath(
@@ -24,22 +27,20 @@ function projectConfigPlugin(): Plugin {
   return {
     name: "legend-layer-project-config",
     resolveId(id) {
-      if (id === configId) {
-        return resolvedConfigId;
-      }
-      if (id === locationsId) {
-        return resolvedLocationsId;
+      if (id in modules) {
+        return `\0${id}`;
       }
       return undefined;
     },
     load(id) {
-      if (id === resolvedConfigId) {
-        return `export default ${JSON.stringify(loadActive().config)};`;
+      const match = Object.entries(modules).find(
+        ([moduleId]) => id === `\0${moduleId}`,
+      );
+      if (!match) {
+        return undefined;
       }
-      if (id === resolvedLocationsId) {
-        return `export default ${JSON.stringify(loadActive().locations)};`;
-      }
-      return undefined;
+      const key = match[1];
+      return `export default ${JSON.stringify(loadActive()[key])};`;
     },
     buildStart() {
       loadActive();

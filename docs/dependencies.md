@@ -68,6 +68,8 @@ Versions below were chosen on 21 December 2026 after checking official documenta
 | --- | --- | --- | --- |
 | `leaflet` | 1.9.4 | Phase 2, installed | Stable mapping engine named in the brief. Types ship separately as `@types/leaflet` 1.9.23 until Leaflet 2. |
 | `leaflet.markercluster` | 2.0.0 | Phase 2, installed | Official clustering plugin. Supports Leaflet 1.9 and ships its own types. |
+| `qrcode` | 1.5.4 | Phase 3, installed | MIT. CLI writes PNG and SVG QR codes with configurable colours. |
+| `@types/qrcode` | 1.5.6 | Phase 3, installed | Types for the QR CLI. |
 | `react-leaflet` | 5.0.0 | Not installed | Peers: React 19 and Leaflet `^1.9.0`. npm licence is Hippocratic-2.1, so Phase 2 uses Leaflet directly. |
 | `leaflet@beta` | 2.0.0-beta.6 | Not planned yet | Official download page still labels 2.0 as beta. Do not adopt for production without a later ADR. |
 | `maplibre-gl` | 6.23.0 | Future extension | Brief names MapLibre as a future compatibility target, not the initial engine. |
@@ -96,6 +98,7 @@ These are package licences as published on npm at selection time, not legal advi
 - React, Vite, Tailwind CSS, Zod, Vitest, ESLint, Testing Library: MIT
 - TypeScript: Apache-2.0
 - Leaflet 1.9.4: BSD-2-Clause
+- qrcode 1.5.4: MIT
 - OpenStreetMap data, when used later: ODbL, with attribution required
 
 Map tile terms are covered in `docs/risks-and-licensing.md`.

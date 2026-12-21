@@ -2,7 +2,9 @@ import type { LocationRecord } from "../../config/location-schema.ts";
 
 type LocationDetailProps = {
   location: LocationRecord;
+  favourite?: boolean;
   onNavigate: (path: string) => void;
+  onToggleFavourite?: (id: string) => void;
 };
 
 function accessLabel(value: "yes" | "no" | "unknown" | undefined): string {
@@ -15,7 +17,12 @@ function accessLabel(value: "yes" | "no" | "unknown" | undefined): string {
   return "Unknown";
 }
 
-export function LocationDetail({ location, onNavigate }: LocationDetailProps) {
+export function LocationDetail({
+  location,
+  favourite = false,
+  onNavigate,
+  onToggleFavourite,
+}: LocationDetailProps) {
   return (
     <article className="card">
       <p>
@@ -34,6 +41,20 @@ export function LocationDetail({ location, onNavigate }: LocationDetailProps) {
         This place is {location.contentStatus}. It is not a real client listing.
       </p>
       <p className="detail-description">{location.description}</p>
+      {onToggleFavourite ? (
+        <p>
+          <button
+            type="button"
+            aria-pressed={favourite}
+            onClick={() => {
+              onToggleFavourite(location.id);
+            }}
+          >
+            {favourite ? "Remove favourite" : "Save favourite"}
+          </button>
+        </p>
+      ) : null}
+      <p className="muted">Stable QR path: /places/{location.id}</p>
       <dl className="detail-list">
         <div>
           <dt>Category</dt>

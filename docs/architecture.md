@@ -18,10 +18,11 @@ src/core                 Application bootstrap, routing helpers, validation erro
 src/components           Shared presentational components, including the visitor shell
 src/modules/map          Leaflet map adapter, clustering, and basemap resolution
 src/modules/places       Location directory, search, filters, and detail pages
-src/modules/trails       Walking and driving trails (Phase 3)
-src/modules/passport     Digital passport (Phase 3)
-src/modules/events       Events and festivals (Phase 3)
-src/modules/qr           QR entry points (Phase 3)
+src/modules/trails       Walking and driving trails, stop lists, local progress
+src/modules/passport     Digital passport, local stamps, export and import
+src/modules/events       Events, day filters, and time-zone formatting
+src/modules/qr           Stable QR paths and the PNG/SVG generation CLI
+src/modules/favourites   Device-local saved places
 src/modules/offline      PWA and downloads (Phase 4)
 src/modules/analytics    Privacy-conscious analytics (Phase 5)
 src/modules/storytelling Interpretive stories (later)
@@ -44,16 +45,20 @@ docs                     Architecture, configuration, schemas, risks
 examples                 Four fictional project configurations
 ```
 
-## Runtime flow in Phase 2
+## Runtime flow in Phase 3
 
 1. `scripts/validate-project.ts` loads the active configuration and related example datasets.
 2. Zod schemas validate configuration, locations, trails, events, and passport documents.
 3. Validation errors are formatted for humans and cause `dev`, `build`, and CI to fail.
-4. Vite injects the validated configuration and location collection into the React app.
+4. Vite injects the validated configuration, locations, trails, events, and passport collections into the React app.
 5. The visitor shell applies design tokens, renders configuration navigation, and shows the location list.
 6. Search and category filters update the list. Stable `/places/:id` URLs open detail pages.
 7. The map module renders only when geography is verified, the interactive-map flag is on, and a tile provider with attribution is configured.
 8. Import scripts convert CSV, JSON, GeoJSON, or GPX into validated location collections. They never invent coordinates.
+9. Trail pages list stops. They do not draw route lines or provide turn-by-turn navigation.
+10. Passport progress, favourites, and trail-stop markers stay in `localStorage`, keyed by the project website URL.
+11. Event times are formatted in the configured IANA time zone.
+12. `npm run qr` writes PNG and SVG files for stable, human-readable URLs with no secrets.
 
 ## Configuration selection
 
@@ -77,8 +82,8 @@ Default tokens are Legend & Layer Core defaults for the framework shell. They ar
 
 ## Hosting posture
 
-The application is a static Vite build. Phase 2 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
+The application is a static Vite build. Phase 3 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
 
-## What Phase 2 deliberately leaves empty
+## What Phase 3 deliberately leaves empty
 
-Trails, passports, QR, events, offline caches, analytics, structured data, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.
+Offline caches, analytics, structured data, storytelling, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.

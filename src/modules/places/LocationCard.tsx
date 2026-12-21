@@ -4,10 +4,18 @@ import { locationPath } from "./filter-locations.ts";
 type LocationCardProps = {
   location: LocationRecord;
   selected: boolean;
+  favourite?: boolean;
   onSelect: (id: string) => void;
+  onToggleFavourite?: (id: string) => void;
 };
 
-export function LocationCard({ location, selected, onSelect }: LocationCardProps) {
+export function LocationCard({
+  location,
+  selected,
+  favourite = false,
+  onSelect,
+  onToggleFavourite,
+}: LocationCardProps) {
   return (
     <article className={selected ? "location-card selected" : "location-card"}>
       <h3>
@@ -25,6 +33,17 @@ export function LocationCard({ location, selected, onSelect }: LocationCardProps
       <p>{location.description}</p>
       {location.geometryStatus === "unlocated" ? (
         <p className="muted">No verified coordinates are supplied for this place.</p>
+      ) : null}
+      {onToggleFavourite ? (
+        <button
+          type="button"
+          aria-pressed={favourite}
+          onClick={() => {
+            onToggleFavourite(location.id);
+          }}
+        >
+          {favourite ? "Remove favourite" : "Save favourite"}
+        </button>
       ) : null}
     </article>
   );

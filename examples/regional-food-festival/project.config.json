@@ -69,6 +69,16 @@
       "id": "places",
       "label": "Stalls",
       "href": "/places"
+    },
+    {
+      "id": "passport",
+      "label": "Passport",
+      "href": "/passport"
+    },
+    {
+      "id": "favourites",
+      "label": "Favourites",
+      "href": "/favourites"
     }
   ],
   "features": {

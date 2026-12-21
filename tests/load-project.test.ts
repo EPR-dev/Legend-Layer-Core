@@ -24,5 +24,8 @@ describe("project loader", () => {
       ),
     );
     expect(project.config.project.name).toMatch(/Cedar Ranges/);
+    expect(project.trails.trails.length).toBeGreaterThan(0);
+    expect(project.events.events.length).toBeGreaterThan(0);
+    expect(project.passport.campaigns.length).toBeGreaterThan(0);
   });
 });

@@ -69,6 +69,21 @@
       "id": "stories",
       "label": "Stories",
       "href": "/stories"
+    },
+    {
+      "id": "trails",
+      "label": "Trails",
+      "href": "/trails"
+    },
+    {
+      "id": "passport",
+      "label": "Passport",
+      "href": "/passport"
+    },
+    {
+      "id": "favourites",
+      "label": "Favourites",
+      "href": "/favourites"
     }
   ],
   "features": {

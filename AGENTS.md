@@ -53,8 +53,12 @@ Read this file before changing the repository. Also read `docs/architecture.md`,
 
 - Implement only the phase that has been assigned.
 - At the end of a phase, update documentation and known limitations.
-- Do not begin Phases 3 through 6 until Phase 2 has been reviewed.
-- Do not merge the Phase 1 pull request unless Eric asks.
+- Do not begin Phases 4 through 6 until Phase 3 has been reviewed.
+- Do not merge pull requests 1 or 2 unless Eric asks.
+- Passport progress stays on the device. Do not require an account, email, or personal information.
+- Do not claim GPS or static QR codes prove attendance.
+- QR links must stay stable, human-readable, and free of secrets.
+- Event times must respect the configured time zone, including daylight saving.
 
 ## Dependencies
 
