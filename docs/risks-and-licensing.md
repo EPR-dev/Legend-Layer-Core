@@ -32,11 +32,12 @@ Sources:
 
 Offline use of `tile.openstreetmap.org` is not permitted. Phase 4 must not add an OSM “download this area” feature.
 
-Because access can be withdrawn, especially for commercial services, OSM standard tiles are a poor default for paid client deployments. Phase 1 therefore:
+Because access can be withdrawn, especially for commercial services, OSM standard tiles are a poor default for paid client deployments. The framework therefore:
 
 - Records `openstreetmap-standard` as a development-only provider option.
 - Requires attribution strings in configuration.
-- Does not render a map yet.
+- Renders a map only when a project supplies verified geography and enables the interactive-map flag.
+- Keeps required attribution visible whenever a basemap is shown.
 
 A production client should use a provider whose terms allow the expected traffic, caching, and attribution model, or self-hosted tiles. The configuration schema keeps `tileUrl`, `attributionHtml`, and `offlineTilesPermitted` explicit so a later deployment can switch providers without rewriting modules.
 

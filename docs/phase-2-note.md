@@ -12,7 +12,8 @@ Eric approved the Phase 1 decisions. This phase keeps them:
 
 ## Proposed implementation
 
-- Add Leaflet 1.9.4, React Leaflet 5, and Leaflet.markercluster 2 behind a small basemap adapter.
+- Add Leaflet 1.9.4 and Leaflet.markercluster 2 behind a small basemap adapter.
+- Use Leaflet directly. `react-leaflet` 5.0.0 is published under Hippocratic-2.1, which is not used in this repository.
 - Render a map only when geography is verified, the interactive-map flag is on, and a tile provider is configured.
 - Keep an accessible location list as the primary non-map path. Search, category filters, and multi-select filters work without the map.
 - Add location detail pages at stable URLs such as `/places/cedar-lookout`.
@@ -21,7 +22,7 @@ Eric approved the Phase 1 decisions. This phase keeps them:
 - Add CSV, GeoJSON, JSON, and GPX import scripts, a CSV template, and a data-quality report.
 - Reject invalid coordinates, duplicate IDs, missing required fields, and invented geometry. Do not synthesise coordinates or route lines.
 
-Because the approved examples have no coordinates, the default demonstration shows the list, search, filters, detail pages, and deep links. The map module is implemented and tested, and it stays hidden until a project supplies verified geography.
+Because the approved examples have no coordinates, the default demonstration shows the list, search, filters, detail pages, and deep links. The map module is implemented, and it stays hidden until a project supplies verified geography.
 
 ## Dependencies
 
@@ -29,10 +30,10 @@ Checked on 21 December 2026:
 
 | Package | Version | Notes |
 | --- | --- | --- |
-| `leaflet` | 1.9.4 | Stable 1.x engine. Leaflet 2 is still beta. |
-| `react-leaflet` | 5.0.0 | Peers: React 19 and Leaflet `^1.9.0`. |
+| `leaflet` | 1.9.4 | Stable 1.x engine. Leaflet 2 is still beta. BSD-2-Clause. |
 | `@types/leaflet` | 1.9.23 | Types for Leaflet 1.9. |
-| `leaflet.markercluster` | 2.0.0 | Official plugin. Supports Leaflet 1.9 and ships its own types. |
+| `leaflet.markercluster` | 2.0.0 | Official plugin. Supports Leaflet 1.9 and ships its own types. MIT. |
+| `react-leaflet` | 5.0.0 | Checked and not installed. Licence is Hippocratic-2.1. |
 
 No router package is added. Deep links use the History API and stable `/places/:id` paths.
 

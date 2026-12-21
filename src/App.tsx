@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import projectConfig from "virtual:project-config";
-import { FoundationShell } from "./components/FoundationShell.tsx";
+import projectLocations from "virtual:project-locations";
+import { VisitorApp } from "./components/VisitorApp.tsx";
 import { applyTokens } from "./core/tokens.ts";
 
 export function App() {
@@ -9,5 +10,5 @@ export function App() {
     document.title = projectConfig.search.title;
   }, []);
 
-  return <FoundationShell config={projectConfig} />;
+  return <VisitorApp config={projectConfig} locations={projectLocations} />;
 }

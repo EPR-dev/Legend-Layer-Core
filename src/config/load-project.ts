@@ -1,6 +1,9 @@
 import { dirname, resolve } from "node:path";
 import { eventCollectionSchema } from "./event-schema.ts";
-import { locationCollectionSchema } from "./location-schema.ts";
+import {
+  locationCollectionSchema,
+  type LocationCollection,
+} from "./location-schema.ts";
 import { passportCollectionSchema } from "./passport-schema.ts";
 import { projectConfigSchema, type ProjectConfig } from "./schema.ts";
 import { trailCollectionSchema } from "./trail-schema.ts";
@@ -20,6 +23,7 @@ export const EXAMPLE_PROJECT_CONFIGS = [
 export type LoadedProject = {
   configPath: string;
   config: ProjectConfig;
+  locations: LocationCollection;
 };
 
 function resolveDataPath(configPath: string, relativePath: string): string {
@@ -86,7 +90,42 @@ export function loadAndValidateProject(configPath: string): LoadedProject {
     );
   }
 
-  return { configPath, config };
+  if (config.features.interactiveMap) {
+    const unverified = locations.locations.filter(
+      (location) => location.geometryStatus !== "verified",
+    );
+    if (unverified.length > 0) {
+      throw new ProjectValidationError(
+        locationsPath,
+        `✖ Interactive map requires verified coordinates. Unlocated locations: ${unverified
+          .map((location) => location.id)
+          .join(", ")}.`,
+      );
+    }
+  }
+
+  if (config.geography.status === "verified") {
+    const { west, south, east, north } = config.geography.boundingBox;
+    for (const location of locations.locations) {
+      if (!location.coordinates) {
+        continue;
+      }
+      const { longitude, latitude } = location.coordinates;
+      if (
+        longitude < west ||
+        longitude > east ||
+        latitude < south ||
+        latitude > north
+      ) {
+        throw new ProjectValidationError(
+          locationsPath,
+          `✖ Location "${location.id}" falls outside the configured project region.`,
+        );
+      }
+    }
+  }
+
+  return { configPath, config, locations };
 }
 
 export function validateAllExampleProjects(cwd: string): LoadedProject[] {
