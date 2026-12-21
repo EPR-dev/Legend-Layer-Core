@@ -132,7 +132,9 @@ export function EventDetail({ event, timeZone, onNavigate }: EventDetailProps) {
       </dl>
       {event.ticketUrl ? (
         <p>
-          <a href={event.ticketUrl}>External ticket link</a>
+          <a href={event.ticketUrl} rel="noopener noreferrer">
+            External ticket link
+          </a>
         </p>
       ) : null}
     </article>

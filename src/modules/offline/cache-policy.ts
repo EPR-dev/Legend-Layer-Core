@@ -33,7 +33,14 @@ export function shouldCacheRequest(url: string): boolean {
 }
 
 export function shellUrls(): string[] {
-  return ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/offline/project-data.json"];
+  return [
+    "/",
+    "/index.html",
+    "/manifest.webmanifest",
+    "/favicon.svg",
+    "/health.json",
+    "/offline/project-data.json",
+  ];
 }
 
 export function currentAppUrls(doc: Document = document): string[] {

@@ -1,6 +1,6 @@
 const APP_CACHE = "ll-app-shell-v2";
 const CONTENT_CACHE = "ll-content-v2";
-const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg"];
+const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/health.json"];
 
 function isMapTileUrl(url) {
   return /tile\.openstreetmap\.org|\/\d+\/\d+\/\d+\.(png|jpg|jpeg|webp)/i.test(url);

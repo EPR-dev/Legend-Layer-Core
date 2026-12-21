@@ -18,7 +18,9 @@
     "validate": "node --experimental-strip-types scripts/validate-project.ts",
     "import:locations": "node --experimental-strip-types scripts/import-locations.ts",
     "quality": "node --experimental-strip-types scripts/data-quality-report.ts",
-    "qr": "node --experimental-strip-types scripts/generate-qr.ts"
+    "qr": "node --experimental-strip-types scripts/generate-qr.ts",
+    "health": "node --experimental-strip-types scripts/health-check.ts",
+    "create-project": "node --experimental-strip-types scripts/create-project.ts"
   },
   "dependencies": {
     "leaflet": "1.9.4",

@@ -93,6 +93,8 @@ Security review, hosting configurations, monitoring, performance optimisation, p
 
 Commercial readiness is not formal security, privacy, or accessibility certification.
 
+See `docs/phase-6-note.md` for the Phase 6 proposal, dependencies, risks, and acceptance criteria.
+
 ## Current status
 
-Phase 5 is the active phase. Do not merge any pull request unless Eric asks.
+Phase 6 is the active phase. Do not merge any pull request unless Eric asks.

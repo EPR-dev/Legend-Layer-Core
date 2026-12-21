@@ -8,5 +8,7 @@ coverage
 .env.*
 !.env.example
 data-quality-report.json
+health-check-report.json
 qr-output
 dist-festival
+generated-projects

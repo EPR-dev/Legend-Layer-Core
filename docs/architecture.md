@@ -45,7 +45,7 @@ docs                     Architecture, configuration, schemas, risks
 examples                 Four fictional project configurations
 ```
 
-## Runtime flow in Phase 4
+## Runtime flow in Phase 6
 
 1. `scripts/validate-project.ts` loads the active configuration and related example datasets.
 2. Zod schemas validate configuration, locations, trails, events, and passport documents.
@@ -62,6 +62,10 @@ examples                 Four fictional project configurations
 13. The production build emits a manifest, service worker, and project snapshot.
 14. The service worker caches the application shell and never caches map tiles.
 15. Visitor passport, favourite, and trail-progress data stay in `localStorage`.
+16. Local analytics events omit names, emails, precise location, and fingerprints.
+17. The production build writes sitemap, static place pages, authorised public JSON, and `health.json`.
+18. The map module is lazy-loaded and stays off without verified geography.
+19. Hosting configs add SPA fallback and security headers.
 
 ## Configuration selection
 
@@ -85,8 +89,8 @@ Default tokens are Legend & Layer Core defaults for the framework shell. They ar
 
 ## Hosting posture
 
-The application is a static Vite build. Phase 4 does not add serverless functions, environment secrets, or hosting-provider configs. Those belong to Phase 6.
+The application is a static Vite build. Phase 6 adds Vercel and Netlify configs, security headers, a health check, and a scaffolding CLI. No serverless function is required for the current visitor features.
 
-## What Phase 4 deliberately leaves empty
+## What Phase 6 deliberately leaves empty
 
-Analytics, structured data, storytelling, and the project scaffolding CLI are reserved. Empty module folders are placeholders, not completed features.
+Storytelling pages remain unimplemented. Playwright end-to-end tests are not installed. No live host deployment is performed from this repository.

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { EventCollection } from "../config/event-schema.ts";
 import type { LocationCollection } from "../config/location-schema.ts";
 import type { PassportCollection } from "../config/passport-schema.ts";
@@ -12,7 +12,7 @@ import {
   toggleFavourite,
 } from "../modules/favourites/favourites-store.ts";
 import { mapUnavailableReason } from "../modules/map/basemap.ts";
-import { LocationMap } from "../modules/map/LocationMap.tsx";
+import { HealthPage } from "../modules/health/HealthPage.tsx";
 import {
   PassportHome,
   PassportStampPage,
@@ -48,6 +48,11 @@ import {
   markTrailStop,
   readTrailProgress,
 } from "../modules/trails/trail-progress.ts";
+
+const LocationMap = lazy(async () => {
+  const module = await import("../modules/map/LocationMap.tsx");
+  return { default: module.LocationMap };
+});
 
 type VisitorAppProps = {
   config: ProjectConfig;
@@ -249,6 +254,8 @@ export function VisitorApp({
               client deployment, place, or event.
             </p>
           ) : null}
+
+          {route.name === "health" ? <HealthPage /> : null}
 
           {route.name === "place" ? (
             selectedLocation ? (
@@ -584,12 +591,14 @@ export function VisitorApp({
                   {unavailable}
                 </p>
               ) : (
-                <LocationMap
-                  config={config}
-                  locations={filtered}
-                  selectedId={selectedId}
-                  onSelect={openLocation}
-                />
+                <Suspense fallback={<p>Loading map.</p>}>
+                  <LocationMap
+                    config={config}
+                    locations={filtered}
+                    selectedId={selectedId}
+                    onSelect={openLocation}
+                  />
+                </Suspense>
               )}
 
               <section aria-labelledby="list-heading">
