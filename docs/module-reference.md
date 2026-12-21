@@ -3,7 +3,7 @@
 | Module | Role |
 | --- | --- |
 | `src/modules/places` | Location directory, search, filters, and detail pages |
-| `src/modules/map` | Leaflet map, loaded only when geography is verified and the map flag is on |
+| `src/modules/map` | Mapping-area photograph, then a Leaflet map only when geography is verified and the map flag is on |
 | `src/modules/trails` | Trail lists and stop pages with no invented routes |
 | `src/modules/passport` | Local passport stamps, export, and confirmed reset |
 | `src/modules/events` | Event lists and time-zone formatting |

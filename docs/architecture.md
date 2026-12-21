@@ -85,7 +85,7 @@ Each example keeps its own content and data beside the configuration file so cli
 
 ## Branding
 
-Default tokens are Legend & Layer Core defaults for the framework shell. They are original to this repository. Client deployments override tokens through configuration. Core business logic must not depend on a specific palette, typeface, or logo.
+Default tokens are Legend & Layer Core defaults for the framework shell. They are original to this repository. Client deployments override tokens through configuration, including the brand-guide fields in `docs/branding.md`. Core business logic must not depend on a specific palette, typeface, or logo. Each project keeps its own logo and font files.
 
 ## Hosting posture
 

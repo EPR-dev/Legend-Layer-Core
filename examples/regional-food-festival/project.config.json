@@ -21,6 +21,12 @@
   },
   "timeZone": "Australia/Sydney",
   "branding": {
+    "guide": {
+      "title": "Millbrook festival brand notes (fictional)",
+      "organisation": "Millbrook Harvest Committee (fictional)",
+      "version": null,
+      "notes": "Fictional demonstration branding. Not copied from a real organisation."
+    },
     "logoSrc": "/examples/regional-food-festival/logo.svg",
     "logoAlt": "Millbrook Harvest Table Festival fictional logo",
     "colours": {
@@ -30,13 +36,15 @@
       "mutedText": "#6A5346",
       "primary": "#9C3B1E",
       "primaryText": "#FFFFFF",
+      "secondary": "#F3D27A",
       "accent": "#E0A100",
       "focus": "#1F4E79",
       "danger": "#8C2F2F"
     },
     "typography": {
       "headingFamily": "Palatino, 'Palatino Linotype', serif",
-      "bodyFamily": "system-ui, sans-serif"
+      "bodyFamily": "system-ui, sans-serif",
+      "fontStylesheet": null
     },
     "radius": "0.75rem"
   },
@@ -52,7 +60,11 @@
     "attributionHtml": null,
     "attributionRequired": false,
     "offlineTilesPermitted": false,
-    "developmentOnly": false
+    "developmentOnly": false,
+    "headerPhoto": {
+      "status": "missing",
+      "reason": "No verified photograph has been supplied for this fictional project."
+    }
   },
   "navigation": [
     {

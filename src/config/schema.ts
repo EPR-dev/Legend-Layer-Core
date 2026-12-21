@@ -147,6 +147,12 @@ export const projectConfigSchema = z
     }),
     timeZone: timeZoneSchema,
     branding: z.strictObject({
+      guide: z.strictObject({
+        title: z.string().min(1),
+        organisation: z.string().min(1),
+        version: z.string().min(1).nullable(),
+        notes: z.string().min(1).nullable(),
+      }),
       logoSrc: httpsOrRootPathSchema,
       logoAlt: z.string().min(1),
       colours: z.strictObject({
@@ -156,6 +162,7 @@ export const projectConfigSchema = z
         mutedText: hexColourSchema,
         primary: hexColourSchema,
         primaryText: hexColourSchema,
+        secondary: hexColourSchema,
         accent: hexColourSchema,
         focus: hexColourSchema,
         danger: hexColourSchema,
@@ -163,6 +170,13 @@ export const projectConfigSchema = z
       typography: z.strictObject({
         headingFamily: z.string().min(1),
         bodyFamily: z.string().min(1),
+        fontStylesheet: z
+          .string()
+          .regex(
+            /^\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]+$/,
+            "Font stylesheets must be a root-relative file in this project, or null.",
+          )
+          .nullable(),
       }),
       radius: z.string().min(1),
     }),
@@ -179,6 +193,18 @@ export const projectConfigSchema = z
       attributionRequired: z.boolean(),
       offlineTilesPermitted: z.boolean(),
       developmentOnly: z.boolean(),
+      headerPhoto: z.discriminatedUnion("status", [
+        z.strictObject({
+          status: z.literal("supplied"),
+          src: httpsOrRootPathSchema,
+          alt: z.string().min(1),
+          credit: z.string().min(1),
+        }),
+        z.strictObject({
+          status: z.literal("missing"),
+          reason: z.string().min(1),
+        }),
+      ]),
     }),
     navigation: z
       .array(

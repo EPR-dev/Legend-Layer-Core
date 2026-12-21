@@ -12,6 +12,7 @@ import {
   toggleFavourite,
 } from "../modules/favourites/favourites-store.ts";
 import { mapUnavailableReason } from "../modules/map/basemap.ts";
+import { MapPhotoHeader } from "../modules/map/MapPhotoHeader.tsx";
 import { HealthPage } from "../modules/health/HealthPage.tsx";
 import {
   PassportHome,
@@ -197,8 +198,17 @@ export function VisitorApp({
       </a>
       <div className="app-shell">
         <header className="site-header">
-          <p className="muted">Legend & Layer Core</p>
-          <h1>{config.project.name}</h1>
+          <div className="brand-lockup">
+            <img
+              className="brand-logo"
+              src={config.branding.logoSrc}
+              alt={config.branding.logoAlt}
+            />
+            <div>
+              <p className="muted">Legend & Layer Core</p>
+              <h1>{config.project.name}</h1>
+            </div>
+          </div>
           <button
             type="button"
             className="nav-toggle"
@@ -586,20 +596,23 @@ export function VisitorApp({
                 ) : null}
               </section>
 
-              {unavailable ? (
-                <p className="banner" role="status">
-                  {unavailable}
-                </p>
-              ) : (
-                <Suspense fallback={<p>Loading map.</p>}>
-                  <LocationMap
-                    config={config}
-                    locations={filtered}
-                    selectedId={selectedId}
-                    onSelect={openLocation}
-                  />
-                </Suspense>
-              )}
+              <section className="mapping-area" aria-label="Mapping">
+                <MapPhotoHeader photo={config.map.headerPhoto} />
+                {unavailable ? (
+                  <p className="banner" role="status">
+                    {unavailable}
+                  </p>
+                ) : (
+                  <Suspense fallback={<p>Loading map.</p>}>
+                    <LocationMap
+                      config={config}
+                      locations={filtered}
+                      selectedId={selectedId}
+                      onSelect={openLocation}
+                    />
+                  </Suspense>
+                )}
+              </section>
 
               <section aria-labelledby="list-heading">
                 <h2 id="list-heading">Location list</h2>
