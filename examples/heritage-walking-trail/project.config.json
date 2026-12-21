@@ -21,6 +21,12 @@
   },
   "timeZone": "Australia/Sydney",
   "branding": {
+    "guide": {
+      "title": "Lantern Street brand notes (fictional)",
+      "organisation": "Harbourwick Heritage Trust (fictional)",
+      "version": null,
+      "notes": "Fictional demonstration branding. Not copied from a real organisation."
+    },
     "logoSrc": "/examples/heritage-walking-trail/logo.svg",
     "logoAlt": "Lantern Street Heritage Walk fictional logo",
     "colours": {
@@ -30,13 +36,15 @@
       "mutedText": "#5C5348",
       "primary": "#6B3F2A",
       "primaryText": "#FFFCF7",
-      "accent": "#C4A46A",
+      "secondary": "#C4A46A",
+      "accent": "#8C6A3F",
       "focus": "#1F4E79",
       "danger": "#8C2F2F"
     },
     "typography": {
       "headingFamily": "Georgia, 'Times New Roman', serif",
-      "bodyFamily": "Georgia, 'Times New Roman', serif"
+      "bodyFamily": "Georgia, 'Times New Roman', serif",
+      "fontStylesheet": null
     },
     "radius": "0.25rem"
   },
@@ -52,7 +60,11 @@
     "attributionHtml": null,
     "attributionRequired": false,
     "offlineTilesPermitted": false,
-    "developmentOnly": false
+    "developmentOnly": false,
+    "headerPhoto": {
+      "status": "missing",
+      "reason": "No verified photograph has been supplied for this fictional project."
+    }
   },
   "navigation": [
     {

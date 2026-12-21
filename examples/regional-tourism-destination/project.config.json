@@ -21,24 +21,32 @@
   },
   "timeZone": "Australia/Sydney",
   "branding": {
+    "guide": {
+      "title": "Cedar Ranges visitor brand guide (fictional)",
+      "organisation": "Cedar Ranges Tourism Board (fictional)",
+      "version": "demonstration-2026",
+      "notes": "Sample override for this fictional project. Colours, type, and logo were written here and are not taken from a real shire or another client."
+    },
     "logoSrc": "/examples/regional-tourism-destination/logo.svg",
     "logoAlt": "Cedar Ranges Discovery fictional logo",
     "colours": {
-      "background": "#F3F6F2",
+      "background": "#F7F1F4",
       "surface": "#FFFFFF",
-      "text": "#1C2820",
-      "mutedText": "#4E5C52",
-      "primary": "#1F5C45",
+      "text": "#2A1822",
+      "mutedText": "#6B5360",
+      "primary": "#6E2E52",
       "primaryText": "#FFFFFF",
-      "accent": "#C4783A",
+      "secondary": "#E7C56A",
+      "accent": "#2F6F62",
       "focus": "#1F4E79",
       "danger": "#8C2F2F"
     },
     "typography": {
-      "headingFamily": "system-ui, sans-serif",
-      "bodyFamily": "system-ui, sans-serif"
+      "headingFamily": "Palatino, 'Palatino Linotype', Georgia, serif",
+      "bodyFamily": "system-ui, sans-serif",
+      "fontStylesheet": null
     },
-    "radius": "0.5rem"
+    "radius": "0.35rem"
   },
   "contact": {
     "email": "hello@example.invalid",
@@ -52,7 +60,11 @@
     "attributionHtml": null,
     "attributionRequired": false,
     "offlineTilesPermitted": false,
-    "developmentOnly": false
+    "developmentOnly": false,
+    "headerPhoto": {
+      "status": "missing",
+      "reason": "No verified photograph has been supplied for this fictional project."
+    }
   },
   "navigation": [
     {

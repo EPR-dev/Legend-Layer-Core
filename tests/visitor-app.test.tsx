@@ -13,6 +13,14 @@ describe("visitor app", () => {
       screen.getByRole("heading", { name: "Cedar Ranges Discovery" }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole("img", { name: "Cedar Ranges Discovery fictional logo" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: "Photograph not supplied. The real photo is missing.",
+      }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(/interactive map is turned off for this project/i),
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Location list" })).toBeInTheDocument();

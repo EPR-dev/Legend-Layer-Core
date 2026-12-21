@@ -12,6 +12,17 @@ export function App() {
   useEffect(() => {
     applyTokens(projectConfig);
     document.title = projectConfig.search.title;
+    const stylesheet = projectConfig.branding.typography.fontStylesheet;
+    if (!stylesheet) {
+      return;
+    }
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = stylesheet;
+    document.head.appendChild(link);
+    return () => {
+      link.remove();
+    };
   }, []);
 
   return (

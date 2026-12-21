@@ -24,7 +24,7 @@ The file is JSON so it can be validated without executing project code.
 | `languages.supported` | Language tags |
 | `languages.default` | Default language |
 | `timeZone` | IANA time zone |
-| `branding` | Logo, colours, typography, radius |
+| `branding` | Brand-guide record, logo, colours, typography, radius |
 | `contact` | Public contact details |
 | `map` | Provider, tile URL, attribution, offline permission |
 | `navigation` | Primary navigation items |
@@ -109,7 +109,11 @@ A missing flag is a validation error. Later modules must read these flags rather
   "attributionHtml": null,
   "attributionRequired": false,
   "offlineTilesPermitted": false,
-  "developmentOnly": false
+  "developmentOnly": false,
+  "headerPhoto": {
+    "status": "missing",
+    "reason": "No verified photograph has been supplied."
+  }
 }
 ```
 
@@ -119,14 +123,17 @@ When a tile provider is set, `attributionHtml` is required and `attributionRequi
 
 ## Branding tokens
 
-Configuration may override:
+Fill these from the client's brand guide. The field-by-field worksheet is in `docs/branding.md`.
 
+- `guide.title`, `guide.organisation`, `guide.version`, `guide.notes`
 - `logoSrc`, `logoAlt`
-- `colours.background`, `surface`, `text`, `mutedText`, `primary`, `primaryText`, `accent`, `focus`, `danger`
-- `typography.headingFamily`, `bodyFamily`
+- `colours.background`, `surface`, `text`, `mutedText`, `primary`, `primaryText`, `secondary`, `accent`, `focus`, `danger`
+- `typography.headingFamily`, `bodyFamily`, `fontStylesheet`
 - `radius`
 
-Values are applied as CSS variables. Colour values must be hex strings.
+Values are applied as CSS variables. Colour values must be hex strings. `fontStylesheet` is a root-relative file in this project, or `null`.
+
+`map.headerPhoto` is the photograph at the top of the mapping area. Use `status: "missing"` until a real photograph is supplied. Do not invent one.
 
 ## Privacy and analytics defaults
 

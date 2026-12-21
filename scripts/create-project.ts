@@ -114,6 +114,13 @@ function main(): void {
     languages: { supported: ["en-AU"], default: "en-AU" },
     timeZone: "Australia/Sydney",
     branding: {
+      guide: {
+        title: `${name} brand guide (fictional)`,
+        organisation: `${client} (fictional)`,
+        version: null,
+        notes:
+          "Replace these fields from the client's own brand guide. Do not copy another project's logo, colours, or font files.",
+      },
       logoSrc: "/logo.svg",
       logoAlt: `${name} fictional logo`,
       colours: {
@@ -123,6 +130,7 @@ function main(): void {
         mutedText: "#4E5C52",
         primary,
         primaryText: "#FFFFFF",
+        secondary: "#E7C56A",
         accent: "#C4783A",
         focus: "#1F4E79",
         danger: "#8C2F2F",
@@ -130,6 +138,7 @@ function main(): void {
       typography: {
         headingFamily: "system-ui, sans-serif",
         bodyFamily: "system-ui, sans-serif",
+        fontStylesheet: null,
       },
       radius: "0.5rem",
     },
@@ -146,6 +155,10 @@ function main(): void {
       attributionRequired: false,
       offlineTilesPermitted: false,
       developmentOnly: false,
+      headerPhoto: {
+        status: "missing",
+        reason: "No verified photograph has been supplied for this starter project.",
+      },
     },
     navigation: [
       { id: "home", label: "Home", href: "/" },

@@ -13,6 +13,7 @@ describe("design tokens", () => {
     );
     const tokens = tokensFromConfig(config);
     expect(tokens["--ll-colour-primary"]).toBe(config.branding.colours.primary);
+    expect(tokens["--ll-colour-secondary"]).toBe(config.branding.colours.secondary);
     expect(tokens["--ll-font-heading"]).toBe(config.branding.typography.headingFamily);
   });
 });

@@ -8,7 +8,9 @@ The CLI writes:
 
 - `project.config.json`
 - unlocated fictional datasets
-- a simple logo
+- a simple fictional logo
+- brand-guide fields ready to replace from the client's own guide
+- a missing mapping-header photograph, until a real photo is supplied
 - `.env.example`
 - hosting config
 - README
