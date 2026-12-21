@@ -24,6 +24,17 @@ import {
   writePassportProgress,
   type PassportProgress,
 } from "../modules/passport/passport-store.ts";
+import { ReportsPage } from "../modules/analytics/ReportsPage.tsx";
+import {
+  readAnalyticsEvents,
+  recordAnalyticsEvent,
+} from "../modules/analytics/analytics-store.ts";
+import { StructuredData } from "../modules/discoverability/StructuredData.tsx";
+import {
+  eventJsonLd,
+  locationJsonLd,
+  trailJsonLd,
+} from "../modules/discoverability/structured-data.ts";
 import { OfflinePage } from "../modules/offline/OfflinePage.tsx";
 import {
   filterLocations,
@@ -70,6 +81,7 @@ export function VisitorApp({
   const [trailProgress, setTrailProgress] = useState<Record<string, string[]>>(() =>
     readTrailProgress(projectKey),
   );
+  const analyticsEvents = readAnalyticsEvents(projectKey);
 
   useEffect(() => {
     const onPopState = () => {
@@ -100,6 +112,29 @@ export function VisitorApp({
     config.features.locationDirectory &&
     (route.name === "home" || route.name === "places");
   const timeZone = events.timeZone || config.timeZone;
+
+  useEffect(() => {
+    if (!config.features.analytics) {
+      return;
+    }
+    if (route.name === "home") {
+      recordAnalyticsEvent(projectKey, { type: "project-visit", path: "/" });
+    }
+    if (route.name === "place") {
+      recordAnalyticsEvent(projectKey, {
+        type: "location-view",
+        path: `/places/${route.id}`,
+        locationId: route.id,
+      });
+    }
+    if (route.name === "trail") {
+      recordAnalyticsEvent(projectKey, {
+        type: "trail-start",
+        path: `/trails/${route.id}`,
+        trailId: route.id,
+      });
+    }
+  }, [config.features.analytics, projectKey, route]);
 
   const selectedLocation =
     route.name === "place"
@@ -217,6 +252,8 @@ export function VisitorApp({
 
           {route.name === "place" ? (
             selectedLocation ? (
+              <>
+              <StructuredData data={locationJsonLd(config, selectedLocation)} />
               <LocationDetail
                 location={selectedLocation}
                 favourite={favouriteIds.includes(selectedLocation.id)}
@@ -225,6 +262,7 @@ export function VisitorApp({
                   config.features.favourites ? handleFavourite : undefined
                 }
               />
+              </>
             ) : (
               <section className="card">
                 <h2>Place not found</h2>
@@ -275,6 +313,8 @@ export function VisitorApp({
           {route.name === "trail" &&
           (config.features.walkingTrails || config.features.drivingTrails) ? (
             selectedTrail ? (
+              <>
+              <StructuredData data={trailJsonLd(config, selectedTrail)} />
               <TrailDetail
                 trail={selectedTrail}
                 locations={locations.locations}
@@ -286,6 +326,7 @@ export function VisitorApp({
                   );
                 }}
               />
+              </>
             ) : (
               <section className="card">
                 <h2>Trail not found</h2>
@@ -313,11 +354,14 @@ export function VisitorApp({
 
           {route.name === "event" && config.features.events ? (
             selectedEvent ? (
+              <>
+              <StructuredData data={eventJsonLd(config, selectedEvent)} />
               <EventDetail
                 event={selectedEvent}
                 timeZone={timeZone}
                 onNavigate={navigate}
               />
+              </>
             ) : (
               <section className="card">
                 <h2>Event not found</h2>
@@ -420,6 +464,20 @@ export function VisitorApp({
                 config.map.offlineTilesPermitted
               }
             />
+          ) : null}
+
+          {route.name === "reports" && config.features.analytics ? (
+            <ReportsPage
+              events={analyticsEvents}
+              demonstration={demonstration}
+            />
+          ) : null}
+
+          {route.name === "reports" && !config.features.analytics ? (
+            <section className="card">
+              <h2>Reports unavailable</h2>
+              <p>Analytics are turned off for this project.</p>
+            </section>
           ) : null}
 
           {route.name === "offline" && !config.features.offlineDownloads ? (

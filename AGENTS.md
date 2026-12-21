@@ -53,7 +53,10 @@ Read this file before changing the repository. Also read `docs/architecture.md`,
 
 - Implement only the phase that has been assigned.
 - At the end of a phase, update documentation and known limitations.
-- Do not begin Phase 5 until Phase 4 is implemented and checked.
+- Do not begin Phase 6 until Phase 5 is implemented and checked.
+- Do not collect names, emails, precise visitor location, or fingerprints in analytics.
+- Label demonstration analytics as demonstration data.
+- Export public datasets only when publication is authorised.
 - Do not merge any pull request unless Eric asks.
 - Do not cache map tiles unless the provider terms explicitly allow offline use.
 - Keep the application cache separate from visitor passport and favourite data.

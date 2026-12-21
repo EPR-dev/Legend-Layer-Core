@@ -85,6 +85,8 @@ Analytics event architecture, reporting demonstration, structured data, static o
 
 Demonstration analytics must be labelled as demonstration data. Structured data must match the actual content.
 
+See `docs/phase-5-note.md` for the Phase 5 proposal, dependencies, risks, and acceptance criteria.
+
 ## Phase 6: Commercial readiness
 
 Security review, hosting configurations, monitoring, performance optimisation, project scaffolding, full documentation, and deployment and rollback tests.
@@ -93,4 +95,4 @@ Commercial readiness is not formal security, privacy, or accessibility certifica
 
 ## Current status
 
-Phase 4 is the active phase. Do not merge any pull request unless Eric asks.
+Phase 5 is the active phase. Do not merge any pull request unless Eric asks.

@@ -28,6 +28,7 @@ describe("visitor routes", () => {
     });
     expect(parseRoute("/favourites")).toEqual({ name: "favourites" });
     expect(parseRoute("/offline")).toEqual({ name: "offline" });
+    expect(parseRoute("/reports")).toEqual({ name: "reports" });
   });
 
   it("treats later-phase paths as unavailable sections", () => {
