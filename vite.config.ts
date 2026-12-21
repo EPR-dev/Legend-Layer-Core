@@ -70,6 +70,21 @@ function projectConfigPlugin(): Plugin {
       });
       this.emitFile({
         type: "asset",
+        fileName: "health.json",
+        source: JSON.stringify(
+          {
+            status: "ok",
+            project: project.config.project.name,
+            contentStatus: project.config.contentStatus,
+            geography: project.config.geography.status,
+            mapEnabled: project.config.features.interactiveMap,
+          },
+          null,
+          2,
+        ),
+      });
+      this.emitFile({
+        type: "asset",
         fileName: "offline/project-data.json",
         source: JSON.stringify(
           {

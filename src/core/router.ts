@@ -11,6 +11,7 @@ export type AppRoute =
   | { name: "favourites" }
   | { name: "offline" }
   | { name: "reports" }
+  | { name: "health" }
   | { name: "section"; path: string }
   | { name: "not-found" };
 
@@ -58,6 +59,9 @@ export function parseRoute(pathname: string): AppRoute {
   }
   if (path === "/reports") {
     return { name: "reports" };
+  }
+  if (path === "/health") {
+    return { name: "health" };
   }
   if (/^\/[a-z0-9-]+$/.test(path)) {
     return { name: "section", path };

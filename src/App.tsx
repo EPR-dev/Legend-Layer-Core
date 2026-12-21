@@ -5,6 +5,7 @@ import projectLocations from "virtual:project-locations";
 import projectPassport from "virtual:project-passport";
 import projectTrails from "virtual:project-trails";
 import { VisitorApp } from "./components/VisitorApp.tsx";
+import { ErrorBoundary } from "./core/ErrorBoundary.tsx";
 import { applyTokens } from "./core/tokens.ts";
 
 export function App() {
@@ -14,12 +15,14 @@ export function App() {
   }, []);
 
   return (
-    <VisitorApp
-      config={projectConfig}
-      locations={projectLocations}
-      trails={projectTrails}
-      events={projectEvents}
-      passport={projectPassport}
-    />
+    <ErrorBoundary>
+      <VisitorApp
+        config={projectConfig}
+        locations={projectLocations}
+        trails={projectTrails}
+        events={projectEvents}
+        passport={projectPassport}
+      />
+    </ErrorBoundary>
   );
 }

@@ -2,7 +2,7 @@
 
 Reusable web mapping and visitor-experience framework for Legend & Layer.
 
-This repository is in Phase 5: analytics and discoverability. Demonstration content in `examples/` is fictional or illustrative. No geographic coordinates or route geometries are invented.
+This repository is in Phase 6: commercial readiness. Demonstration content in `examples/` is fictional or illustrative. No geographic coordinates or route geometries are invented.
 
 ## Requirements
 
@@ -30,30 +30,32 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run health
 npm run qr
 ```
 
 Invalid configuration fails validation and the production build with a human-readable error.
 
-`npm run qr` writes PNG and SVG files to `qr-output/` by default. Those files are generated artefacts and are not committed.
+## New project
 
-## Geographic import
-
-See `docs/geographic-data-import.md` and `templates/locations.csv`.
+```bash
+npm run create-project -- --name "Example Walk" --client "Example Org" --archetype heritage-trail --region "Example Region" --out ./generated-projects/example-walk --hosting vercel
+```
 
 ## Documentation
 
+- `docs/getting-started.md`
 - `docs/implementation-plan.md`
-- `docs/phase-3-note.md`
-- `docs/phase-4-note.md`
-- `docs/phase-5-note.md`
+- `docs/phase-6-note.md`
 - `docs/architecture.md`
 - `docs/configuration.md`
-- `docs/schemas.md`
-- `docs/dependencies.md`
-- `docs/risks-and-licensing.md`
-- `docs/geographic-data-import.md`
+- `docs/module-reference.md`
+- `docs/hosting.md`
+- `docs/monitoring.md`
+- `docs/security-review.md`
+- `docs/security-checklist.md`
+- `docs/deployment-and-rollback.md`
 - `docs/known-limitations.md`
 - `AGENTS.md`
 
-Phase 6 is planned and not implemented.
+Commercial readiness is not formal security, privacy, or accessibility certification.

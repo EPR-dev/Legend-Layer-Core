@@ -30,3 +30,7 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+      - name: Health check
+        run: npm run health

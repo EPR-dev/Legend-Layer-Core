@@ -189,7 +189,7 @@ export function TrailDetail({
                   {completed ? "Stop completed" : "Mark stop complete"}
                 </button>
                 {stop.location?.navigationUrl ? (
-                  <a href={stop.location.navigationUrl}>
+                  <a href={stop.location.navigationUrl} rel="noopener noreferrer">
                     Open external navigation
                   </a>
                 ) : (

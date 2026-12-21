@@ -75,7 +75,9 @@ export function LocationDetail({
           <div>
             <dt>Website</dt>
             <dd>
-              <a href={location.website}>{location.website}</a>
+              <a href={location.website} rel="noopener noreferrer">
+                {location.website}
+              </a>
             </dd>
           </div>
         ) : null}
@@ -83,7 +85,9 @@ export function LocationDetail({
           <div>
             <dt>Booking</dt>
             <dd>
-              <a href={location.bookingUrl}>{location.bookingUrl}</a>
+              <a href={location.bookingUrl} rel="noopener noreferrer">
+                {location.bookingUrl}
+              </a>
             </dd>
           </div>
         ) : null}
