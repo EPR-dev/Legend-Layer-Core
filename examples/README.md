@@ -11,4 +11,4 @@ None of these examples include geographic coordinates or route geometries. Inter
 | `regional-tourism-destination/` | Regional tourism destination |
 | `conservation-interpretation/` | Conservation and environmental interpretation |
 
-The default development configuration is `regional-tourism-destination/project.config.json`.
+The default development configuration is `regional-tourism-destination/project.config.json`. That example includes a fictional driving trail, a fictional passport campaign, and fictional events, all without coordinates or route geometry.

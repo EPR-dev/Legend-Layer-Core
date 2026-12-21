@@ -25,6 +25,7 @@
     "src/config",
     "src/core/read-json.ts",
     "src/core/validation-error.ts",
+    "src/modules/qr/paths.ts",
     "src/types"
   ]
 }

@@ -11,7 +11,25 @@ describe("visitor routes", () => {
     });
   });
 
+  it("parses Phase 3 engagement routes", () => {
+    expect(parseRoute("/trails")).toEqual({ name: "trails" });
+    expect(parseRoute("/trail")).toEqual({ name: "trails" });
+    expect(parseRoute("/trails/cedar-drive")).toEqual({
+      name: "trail",
+      id: "cedar-drive",
+    });
+    expect(parseRoute("/events/summer-discovery-talk")).toEqual({
+      name: "event",
+      id: "summer-discovery-talk",
+    });
+    expect(parseRoute("/passport/stamps/cedar-lookout")).toEqual({
+      name: "passport-stamp",
+      slug: "cedar-lookout",
+    });
+    expect(parseRoute("/favourites")).toEqual({ name: "favourites" });
+  });
+
   it("treats later-phase paths as unavailable sections", () => {
-    expect(parseRoute("/trails")).toEqual({ name: "section", path: "/trails" });
+    expect(parseRoute("/stories")).toEqual({ name: "section", path: "/stories" });
   });
 });

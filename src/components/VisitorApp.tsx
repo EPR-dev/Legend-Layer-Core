@@ -1,24 +1,69 @@
 import { useEffect, useMemo, useState } from "react";
+import type { EventCollection } from "../config/event-schema.ts";
 import type { LocationCollection } from "../config/location-schema.ts";
+import type { PassportCollection } from "../config/passport-schema.ts";
 import type { ProjectConfig } from "../config/schema.ts";
+import type { TrailCollection } from "../config/trail-schema.ts";
 import { parseRoute } from "../core/router.ts";
+import { EventDetail, EventList } from "../modules/events/EventPages.tsx";
+import { FavouritesPage } from "../modules/favourites/FavouritesPage.tsx";
+import {
+  readFavourites,
+  toggleFavourite,
+} from "../modules/favourites/favourites-store.ts";
 import { mapUnavailableReason } from "../modules/map/basemap.ts";
 import { LocationMap } from "../modules/map/LocationMap.tsx";
+import {
+  PassportHome,
+  PassportStampPage,
+} from "../modules/passport/PassportPages.tsx";
+import {
+  collectStamp,
+  readPassportProgress,
+  resetPassportProgress,
+  writePassportProgress,
+  type PassportProgress,
+} from "../modules/passport/passport-store.ts";
 import { filterLocations, uniqueCategories } from "../modules/places/filter-locations.ts";
 import { LocationCard } from "../modules/places/LocationCard.tsx";
 import { LocationDetail } from "../modules/places/LocationDetail.tsx";
+import { TrailDetail, TrailList } from "../modules/trails/TrailPages.tsx";
+import {
+  markTrailStop,
+  readTrailProgress,
+} from "../modules/trails/trail-progress.ts";
 
 type VisitorAppProps = {
   config: ProjectConfig;
   locations: LocationCollection;
+  trails: TrailCollection;
+  events: EventCollection;
+  passport: PassportCollection;
 };
 
-export function VisitorApp({ config, locations }: VisitorAppProps) {
+export function VisitorApp({
+  config,
+  locations,
+  trails,
+  events,
+  passport,
+}: VisitorAppProps) {
+  const projectKey = config.project.websiteUrl;
   const [pathname, setPathname] = useState(window.location.pathname);
   const [query, setQuery] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [navOpen, setNavOpen] = useState(false);
+  const [eventDay, setEventDay] = useState("");
+  const [favouriteIds, setFavouriteIds] = useState<string[]>(() =>
+    readFavourites(projectKey),
+  );
+  const [passportProgress, setPassportProgress] = useState<PassportProgress>(() =>
+    readPassportProgress(projectKey),
+  );
+  const [trailProgress, setTrailProgress] = useState<Record<string, string[]>>(() =>
+    readTrailProgress(projectKey),
+  );
 
   useEffect(() => {
     const onPopState = () => {
@@ -43,10 +88,19 @@ export function VisitorApp({ config, locations }: VisitorAppProps) {
   const showDirectory =
     config.features.locationDirectory &&
     (route.name === "home" || route.name === "places");
+  const timeZone = events.timeZone || config.timeZone;
 
   const selectedLocation =
     route.name === "place"
       ? locations.locations.find((location) => location.id === route.id)
+      : undefined;
+  const selectedTrail =
+    route.name === "trail"
+      ? trails.trails.find((trail) => trail.id === route.id)
+      : undefined;
+  const selectedEvent =
+    route.name === "event"
+      ? events.events.find((event) => event.id === route.id)
       : undefined;
 
   function navigate(path: string) {
@@ -75,6 +129,10 @@ export function VisitorApp({ config, locations }: VisitorAppProps) {
   function openLocation(id: string) {
     setSelectedId(id);
     navigate(`/places/${id}`);
+  }
+
+  function handleFavourite(id: string) {
+    setFavouriteIds(toggleFavourite(projectKey, id));
   }
 
   const navItems = config.navigation.some((item) => item.href === "/places")
@@ -112,7 +170,14 @@ export function VisitorApp({ config, locations }: VisitorAppProps) {
                     href={item.href}
                     aria-current={
                       pathname === item.href ||
-                      (item.href === "/places" && route.name === "place")
+                      (item.href === "/places" && route.name === "place") ||
+                      ((item.href === "/trails" || item.href === "/trail") &&
+                        (route.name === "trails" || route.name === "trail")) ||
+                      (item.href === "/events" &&
+                        (route.name === "events" || route.name === "event")) ||
+                      (item.href === "/passport" &&
+                        (route.name === "passport" ||
+                          route.name === "passport-stamp"))
                         ? "page"
                         : undefined
                     }
@@ -141,7 +206,14 @@ export function VisitorApp({ config, locations }: VisitorAppProps) {
 
           {route.name === "place" ? (
             selectedLocation ? (
-              <LocationDetail location={selectedLocation} onNavigate={navigate} />
+              <LocationDetail
+                location={selectedLocation}
+                favourite={favouriteIds.includes(selectedLocation.id)}
+                onNavigate={navigate}
+                onToggleFavourite={
+                  config.features.favourites ? handleFavourite : undefined
+                }
+              />
             ) : (
               <section className="card">
                 <h2>Place not found</h2>
@@ -160,6 +232,174 @@ export function VisitorApp({ config, locations }: VisitorAppProps) {
                 </p>
               </section>
             )
+          ) : null}
+
+          {(route.name === "trails" || route.name === "trail") &&
+          !config.features.walkingTrails &&
+          !config.features.drivingTrails ? (
+            <section className="card">
+              <h2>Trails unavailable</h2>
+              <p>Trails are turned off for this project.</p>
+            </section>
+          ) : null}
+
+          {route.name === "trails" &&
+          (config.features.walkingTrails || config.features.drivingTrails) ? (
+            <TrailList
+              trails={trails.trails.filter((trail) => {
+                if (trail.travelMode === "walking") {
+                  return config.features.walkingTrails;
+                }
+                if (trail.travelMode === "driving") {
+                  return config.features.drivingTrails;
+                }
+                return (
+                  config.features.walkingTrails || config.features.drivingTrails
+                );
+              })}
+              onNavigate={navigate}
+            />
+          ) : null}
+
+          {route.name === "trail" &&
+          (config.features.walkingTrails || config.features.drivingTrails) ? (
+            selectedTrail ? (
+              <TrailDetail
+                trail={selectedTrail}
+                locations={locations.locations}
+                completedStopIds={trailProgress[selectedTrail.id] ?? []}
+                onNavigate={navigate}
+                onCompleteStop={(locationId) => {
+                  setTrailProgress(
+                    markTrailStop(projectKey, selectedTrail.id, locationId),
+                  );
+                }}
+              />
+            ) : (
+              <section className="card">
+                <h2>Trail not found</h2>
+              </section>
+            )
+          ) : null}
+
+          {(route.name === "events" || route.name === "event") &&
+          !config.features.events ? (
+            <section className="card">
+              <h2>Events unavailable</h2>
+              <p>Events are turned off for this project.</p>
+            </section>
+          ) : null}
+
+          {route.name === "events" && config.features.events ? (
+            <EventList
+              events={events.events}
+              timeZone={timeZone}
+              selectedDay={eventDay}
+              onDayChange={setEventDay}
+              onNavigate={navigate}
+            />
+          ) : null}
+
+          {route.name === "event" && config.features.events ? (
+            selectedEvent ? (
+              <EventDetail
+                event={selectedEvent}
+                timeZone={timeZone}
+                onNavigate={navigate}
+              />
+            ) : (
+              <section className="card">
+                <h2>Event not found</h2>
+              </section>
+            )
+          ) : null}
+
+          {(route.name === "passport" || route.name === "passport-stamp") &&
+          !config.features.digitalPassport ? (
+            <section className="card">
+              <h2>Passport unavailable</h2>
+              <p>The digital passport is turned off for this project.</p>
+            </section>
+          ) : null}
+
+          {route.name === "passport" && config.features.digitalPassport ? (
+            <PassportHome
+              passport={passport}
+              progress={passportProgress}
+              timeZone={config.timeZone}
+              gpsEnabled={config.features.gpsLocation}
+              onNavigate={navigate}
+              onReset={() => {
+                setPassportProgress(resetPassportProgress(projectKey));
+              }}
+              onExport={() => {
+                const blob = new Blob(
+                  [JSON.stringify(passportProgress, null, 2)],
+                  { type: "application/json" },
+                );
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "passport-progress.json";
+                link.click();
+                URL.revokeObjectURL(url);
+              }}
+              onImport={(raw) => {
+                try {
+                  const parsed = JSON.parse(raw) as PassportProgress;
+                  if (!parsed || typeof parsed !== "object" || !parsed.campaigns) {
+                    return;
+                  }
+                  const campaigns: Record<string, string[]> = {};
+                  for (const [campaignId, stampIds] of Object.entries(
+                    parsed.campaigns,
+                  )) {
+                    if (
+                      Array.isArray(stampIds) &&
+                      stampIds.every((stampId) => typeof stampId === "string")
+                    ) {
+                      campaigns[campaignId] = stampIds;
+                    }
+                  }
+                  const next = { campaigns };
+                  writePassportProgress(projectKey, next);
+                  setPassportProgress(next);
+                } catch {
+                  // Ignore invalid import text. No personal information is required.
+                }
+              }}
+              onCollect={(campaignId, stampId) => {
+                setPassportProgress(collectStamp(projectKey, campaignId, stampId));
+              }}
+            />
+          ) : null}
+
+          {route.name === "passport-stamp" && config.features.digitalPassport ? (
+            <PassportStampPage
+              passport={passport}
+              slug={route.slug}
+              progress={passportProgress}
+              timeZone={config.timeZone}
+              onCollect={(campaignId, stampId) => {
+                setPassportProgress(collectStamp(projectKey, campaignId, stampId));
+              }}
+              onNavigate={navigate}
+            />
+          ) : null}
+
+          {route.name === "favourites" && !config.features.favourites ? (
+            <section className="card">
+              <h2>Favourites unavailable</h2>
+              <p>Favourites are turned off for this project.</p>
+            </section>
+          ) : null}
+
+          {route.name === "favourites" && config.features.favourites ? (
+            <FavouritesPage
+              locations={locations.locations}
+              favouriteIds={favouriteIds}
+              onNavigate={navigate}
+            />
           ) : null}
 
           {route.name === "section" || route.name === "not-found" ? (
@@ -252,7 +492,11 @@ export function VisitorApp({ config, locations }: VisitorAppProps) {
                         key={location.id}
                         location={location}
                         selected={selectedId === location.id}
+                        favourite={favouriteIds.includes(location.id)}
                         onSelect={openLocation}
+                        onToggleFavourite={
+                          config.features.favourites ? handleFavourite : undefined
+                        }
                       />
                     ))}
                   </div>

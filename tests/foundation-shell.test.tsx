@@ -1,20 +1,11 @@
-import { render, screen } from "@testing-library/react";
-import { resolve } from "node:path";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { VisitorApp } from "../src/components/VisitorApp.tsx";
-import { loadAndValidateProject } from "../src/config/load-project.ts";
+import { renderVisitor } from "./helpers/render-visitor.tsx";
 
 describe("visitor shell", () => {
   it("shows the fictional banner and the accessible location list", () => {
-    const project = loadAndValidateProject(
-      resolve(
-        process.cwd(),
-        "examples/heritage-walking-trail/project.config.json",
-      ),
-    );
-
     window.history.pushState({}, "", "/");
-    render(<VisitorApp config={project.config} locations={project.locations} />);
+    renderVisitor("examples/heritage-walking-trail/project.config.json");
 
     expect(
       screen.getByRole("heading", { name: "Lantern Street Heritage Walk" }),

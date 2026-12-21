@@ -1,1 +1,1 @@
-Phase 3 passport module. Not implemented in Phase 1.
+Phase 3 passport module. Progress stays on the device. GPS and static QR codes do not prove attendance.

@@ -11,3 +11,21 @@ declare module "virtual:project-locations" {
   const locations: LocationCollection;
   export default locations;
 }
+
+declare module "virtual:project-trails" {
+  import type { TrailCollection } from "./config/trail-schema.ts";
+  const trails: TrailCollection;
+  export default trails;
+}
+
+declare module "virtual:project-events" {
+  import type { EventCollection } from "./config/event-schema.ts";
+  const events: EventCollection;
+  export default events;
+}
+
+declare module "virtual:project-passport" {
+  import type { PassportCollection } from "./config/passport-schema.ts";
+  const passport: PassportCollection;
+  export default passport;
+}

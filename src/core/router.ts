@@ -2,22 +2,57 @@ export type AppRoute =
   | { name: "home" }
   | { name: "places" }
   | { name: "place"; id: string }
+  | { name: "trails" }
+  | { name: "trail"; id: string }
+  | { name: "events" }
+  | { name: "event"; id: string }
+  | { name: "passport" }
+  | { name: "passport-stamp"; slug: string }
+  | { name: "favourites" }
   | { name: "section"; path: string }
   | { name: "not-found" };
 
+const stableId = "[a-z][a-z0-9-]{1,63}";
+
 export function parseRoute(pathname: string): AppRoute {
-  if (pathname === "/" || pathname === "") {
+  const path = pathname.replace(/\/$/, "") || "/";
+
+  if (path === "/") {
     return { name: "home" };
   }
-  if (pathname === "/places" || pathname === "/places/") {
+  if (path === "/places") {
     return { name: "places" };
   }
-  const match = /^\/places\/([a-z][a-z0-9-]{1,63})\/?$/.exec(pathname);
-  if (match?.[1]) {
-    return { name: "place", id: match[1] };
+  const place = new RegExp(`^/places/(${stableId})$`).exec(path);
+  if (place?.[1]) {
+    return { name: "place", id: place[1] };
   }
-  if (/^\/[a-z0-9-]+\/?$/.test(pathname)) {
-    return { name: "section", path: pathname.replace(/\/$/, "") };
+  if (path === "/trails" || path === "/trail") {
+    return { name: "trails" };
+  }
+  const trail = new RegExp(`^/trails/(${stableId})$`).exec(path);
+  if (trail?.[1]) {
+    return { name: "trail", id: trail[1] };
+  }
+  if (path === "/events") {
+    return { name: "events" };
+  }
+  const event = new RegExp(`^/events/(${stableId})$`).exec(path);
+  if (event?.[1]) {
+    return { name: "event", id: event[1] };
+  }
+  if (path === "/passport") {
+    return { name: "passport" };
+  }
+  const stamp = new RegExp(`^/passport/stamps/(${stableId})$`).exec(path);
+  if (stamp?.[1]) {
+    return { name: "passport-stamp", slug: stamp[1] };
+  }
+  if (path === "/favourites") {
+    return { name: "favourites" };
+  }
+  if (/^\/[a-z0-9-]+$/.test(path)) {
+    return { name: "section", path };
   }
   return { name: "not-found" };
 }

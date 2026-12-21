@@ -63,12 +63,22 @@
     {
       "id": "trail",
       "label": "Walk",
-      "href": "/trail"
+      "href": "/trails"
     },
     {
       "id": "passport",
       "label": "Passport",
       "href": "/passport"
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "href": "/places"
+    },
+    {
+      "id": "favourites",
+      "label": "Favourites",
+      "href": "/favourites"
     }
   ],
   "features": {

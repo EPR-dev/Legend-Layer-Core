@@ -1,12 +1,21 @@
 import { dirname, resolve } from "node:path";
-import { eventCollectionSchema } from "./event-schema.ts";
+import {
+  eventCollectionSchema,
+  type EventCollection,
+} from "./event-schema.ts";
 import {
   locationCollectionSchema,
   type LocationCollection,
 } from "./location-schema.ts";
-import { passportCollectionSchema } from "./passport-schema.ts";
+import {
+  passportCollectionSchema,
+  type PassportCollection,
+} from "./passport-schema.ts";
 import { projectConfigSchema, type ProjectConfig } from "./schema.ts";
-import { trailCollectionSchema } from "./trail-schema.ts";
+import {
+  trailCollectionSchema,
+  type TrailCollection,
+} from "./trail-schema.ts";
 import { readJsonFile } from "../core/read-json.ts";
 import { parseWithSchema, ProjectValidationError } from "../core/validation-error.ts";
 
@@ -24,6 +33,9 @@ export type LoadedProject = {
   configPath: string;
   config: ProjectConfig;
   locations: LocationCollection;
+  trails: TrailCollection;
+  events: EventCollection;
+  passport: PassportCollection;
 };
 
 function resolveDataPath(configPath: string, relativePath: string): string {
@@ -59,8 +71,12 @@ export function loadAndValidateProject(configPath: string): LoadedProject {
     readJsonFile(trailsPath),
     trailsPath,
   );
-  parseWithSchema(eventCollectionSchema, readJsonFile(eventsPath), eventsPath);
-  parseWithSchema(
+  const events = parseWithSchema(
+    eventCollectionSchema,
+    readJsonFile(eventsPath),
+    eventsPath,
+  );
+  const passport = parseWithSchema(
     passportCollectionSchema,
     readJsonFile(passportPath),
     passportPath,
@@ -125,7 +141,27 @@ export function loadAndValidateProject(configPath: string): LoadedProject {
     }
   }
 
-  return { configPath, config, locations };
+  events.events.forEach((event) => {
+    if (event.locationId && !locationIds.has(event.locationId)) {
+      throw new ProjectValidationError(
+        eventsPath,
+        `✖ Event "${event.id}" refers to unknown location "${event.locationId}".`,
+      );
+    }
+  });
+
+  passport.campaigns.forEach((campaign) => {
+    campaign.stamps.forEach((stamp) => {
+      if (stamp.locationId && !locationIds.has(stamp.locationId)) {
+        throw new ProjectValidationError(
+          passportPath,
+          `✖ Passport stamp "${stamp.id}" refers to unknown location "${stamp.locationId}".`,
+        );
+      }
+    });
+  });
+
+  return { configPath, config, locations, trails, events, passport };
 }
 
 export function validateAllExampleProjects(cwd: string): LoadedProject[] {
